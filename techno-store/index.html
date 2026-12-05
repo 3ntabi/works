@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تكنو ستور — متجر التقنية</title>
+<meta name="description" content="تكنو ستور — متجر التقنية: هواتف وحواسيب وسماعات وإكسسوارات مختارة بعناية، مع تفعيل وتركيب حماية قبل أن تغادر، وضمان واضح وتوصيل داخل المدينة.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B2447;--navy2:#14335f;--green:#00B37E;--green-d:#00795a;--gold:#C9A227;--bg:#f4f6f9;--card:#fff;--ink:#1a2433;--muted:#5b6b80;--line:#dfe6ee}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(11,36,71,.3)}
+.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:#fff;text-decoration:none}
+.logo-ic{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--green),#00795a);display:flex;align-items:center;justify-content:center}
+.nav nav{display:flex;gap:16px;flex-wrap:wrap;margin-inline-start:auto}
+.nav nav a{color:#d7e2f0;text-decoration:none;font-size:15px}
+.nav nav a:hover{color:#3ce6ae}
+.cta{background:var(--green);color:#fff!important;padding:7px 18px;border-radius:999px;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2) 60%,#173f2c);color:#fff;padding:54px 20px 62px;overflow:hidden}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}}
+.hero h1{font-size:42px;line-height:1.3;margin-bottom:12px}
+.hero h1 .g{color:#3ce6ae}
+.hero p{color:#d7e2f0;font-size:17px;max-width:560px}
+.hero img{width:100%;height:400px;object-fit:cover;border-radius:18px;border:4px solid rgba(255,255,255,.22)}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 26px;font-size:15.5px}
+.btn-g{background:var(--green);color:#fff}
+.btn-o{border:1.5px solid #fff;color:#fff}
+main{max-width:1180px;margin:0 auto;padding:36px 18px 10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;margin-bottom:26px;box-shadow:0 2px 10px rgba(11,36,71,.05)}
+h2{color:var(--navy);font-size:27px;margin-bottom:6px;border-bottom:3px solid var(--green);display:inline-block;padding-bottom:4px}
+.sub{color:var(--muted);margin-bottom:22px;font-size:15.5px}
+h3{color:var(--navy);font-size:19px;margin-bottom:8px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.filters button{font-family:inherit;cursor:pointer;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:7px 20px;font-size:15px;font-weight:700}
+.filters button.on{background:var(--navy);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.pcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.pcard.hide{display:none}
+.pcard img{width:100%;height:200px;object-fit:cover;display:block}
+.pcard .b{padding:16px 18px;flex:1}
+.pcard p{font-size:14.5px;color:var(--muted)}
+.cat{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--green-d);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.cat.phones{background:#0b6fa4}.cat.laptops{background:var(--navy)}.cat.audio{background:#c2335d}.cat.acc{background:#8f6f10}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.feat{background:#f7f9fc;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;padding:20px}
+.feat.gold{border-top-color:var(--gold)}.feat.navy{border-top-color:var(--navy)}
+.feat p{font-size:14.5px;color:var(--muted)}
+.feat .ic{width:46px;height:46px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.tip{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tip img{width:100%;height:170px;object-fit:cover;display:block}
+.tip .b{padding:14px 18px}
+.tip p{font-size:14.5px;color:var(--muted)}
+.poll{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.poll{grid-template-columns:1fr}}
+.poll button{font-family:inherit;cursor:pointer;border:2px solid var(--line);background:#f7f9fc;border-radius:14px;padding:20px;text-align:right;font-size:16px}
+.poll button:hover{border-color:var(--green)}
+.poll button b{color:var(--navy);display:block;font-size:18px}
+.poll button span{color:var(--muted);font-size:14px}
+.poll .res{display:none;margin-top:16px;background:#eafaf3;border:1px solid var(--green);border-radius:10px;padding:14px 18px;font-size:15px}
+form.contact label{display:block;font-weight:700;color:var(--navy);margin:12px 0 6px;font-size:15px}
+form.contact input,form.contact select,form.contact textarea{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}
+form.contact button{margin-top:18px;background:var(--green);color:#fff;border:0;font-family:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:12px 34px;cursor:pointer}
+.ok{display:none;margin-top:16px;background:#eafaf3;border:1px solid var(--green);border-radius:10px;padding:14px 18px}
+.contact-box{background:var(--navy);color:#d7e2f0;border-radius:14px;padding:24px}
+.contact-box b{color:#fff}
+.contact-box a{color:#3ce6ae}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+footer{background:var(--navy);color:#cfe0f2;text-align:center;padding:28px 18px;font-size:14px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="#">
+      <span class="logo-ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+      تكنو ستور
+    </a>
+    <nav>
+      <a href="#shop">المنتجات</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#tips">نصائح تقنية</a>
+      <a href="#poll">شارك رأيك</a>
+      <a href="#contact" class="cta">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>تقنية مختارة بعناية،<br><span class="g">جاهزة من أول تشغيل</span></h1>
+      <p>في «تكنو ستور» تجد الهواتف والحواسيب والسماعات والإكسسوارات التي تحتاجها فعلاً — ونفعّل جهازك ونركّب حمايته قبل أن تغادر، لتصل بيتك وهو جاهز للاستخدام.</p>
+      <div class="btns">
+        <a class="btn btn-g" href="#shop">تصفّح المنتجات</a>
+        <a class="btn btn-o" href="#tips">نصائح قبل الشراء</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=80" alt="مكتب عليه لابتوب وهاتف وسماعات وساعة ذكية">
+  </div>
+</div>
+
+<main>
+
+<section id="offers">
+  <h2>عروض المتجر</h2>
+  <p class="sub">عروض وصفية متجددة داخل المتجر — اسألنا عن تفاصيل عرض هذا الأسبوع عند زيارتك أو عبر البريد، فالعروض ترتبط بالمخزون المتوفر فعلاً.</p>
+  <div class="grid3">
+    <div class="feat"><h3>أسبوع الصوت</h3><p>فترة مخصصة لعشّاق الصوت: عروض على سماعات مختارة من الخميس إلى الأحد، مع إمكانية تجربة السماعة بنفسك في المتجر قبل الشراء والاستماع إليها بموسيقاك.</p></div>
+    <div class="feat gold"><h3>باقة الطالب</h3><p>مع موسم العودة للدراسة: لابتوب مناسب للدراسة والمحاضرات يأتي مع حقيبة وماوس ضمن باقة واحدة — اسأل فريقنا عن تشكيلة الباقة المتوفرة حالياً.</p></div>
+    <div class="feat navy"><h3>يوم التوصيل داخل المدينة</h3><p>في أيام معلنة من كل شهر نقدّم توصيلاً مجانياً داخل المدينة للطلبات المؤهلة — تابع قنواتنا أو اسألنا بالبريد عن موعد اليوم القادم وحدّ الطلب.</p></div>
+  </div>
+</section>
+
+<section id="shop">
+  <h2>فئات المنتجات</h2>
+  <p class="sub">صفِّ المنتجات بحسب الفئة. كل منتج معروض بفائدته الأساسية أولاً — فأنت تشتري ما يفعله الجهاز لك، لا قائمة مواصفات طويلة.</p>
+  <div class="filters">
+    <button class="on" onclick="filterCat('all',this)">الكل</button>
+    <button onclick="filterCat('phones',this)">هواتف</button>
+    <button onclick="filterCat('laptops',this)">حواسيب</button>
+    <button onclick="filterCat('audio',this)">سماعات وصوت</button>
+    <button onclick="filterCat('acc',this)">إكسسوارات</button>
+  </div>
+  <div class="cards">
+    <article class="pcard" data-cat="phones">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80" alt="هاتف ذكي بجانب لابتوب">
+      <div class="b"><span class="cat phones">هواتف</span><h3>هواتف ذكية لكل استخدام</h3><p>من هاتف يومي يعتمد عليه إلى هاتف تصوير قوي: نساعدك تختار بحسب استخدامك وميزانيتك، ونفعّل هاتفك وننقل بياناتك ونركّب حمايته قبل المغادرة.</p></div>
+    </article>
+    <article class="pcard" data-cat="laptops">
+      <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=80" alt="لابتوب مفتوح على مكتب عمل">
+      <div class="b"><span class="cat laptops">حواسيب</span><h3>لابتوبات للعمل والدراسة</h3><p>أجهزة خفيفة للتنقل وأخرى أقوى للتصميم والبرمجة. وقبل ما تقرر، جرّب نصيحتنا الشهيرة: ترقية وحدة التخزين السريعة قد تعيد لجهازك القديم شبابه.</p></div>
+    </article>
+    <article class="pcard" data-cat="laptops">
+      <img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1200&q=80" alt="لابتوب حديث قرب نافذة">
+      <div class="b"><span class="cat laptops">حواسيب</span><h3>محطات عمل متنقلة</h3><p>للمصممين والمبرمجين ومن يعمل من أي مكان: شاشات واضحة ولوحات مفاتيح مريحة للكتابة الطويلة وبطاريات تصاحبك طوال يوم العمل.</p></div>
+    </article>
+    <article class="pcard" data-cat="audio">
+      <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80" alt="سماعات رأس على خلفية صفراء">
+      <div class="b"><span class="cat audio">سماعات وصوت</span><h3>سماعات رأس لاسلكية</h3><p>عزل ضوضاء لمكالمات أوضح وتركيز أعمق، وبلوتوث سريع وبطارية تدوم أياماً بشحنة واحدة. جرّبها بنفسك في المتجر قبل الشراء.</p></div>
+    </article>
+    <article class="pcard" data-cat="audio">
+      <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=1200&q=80" alt="سماعات أذن لاسلكية مع علبة الشحن">
+      <div class="b"><span class="cat audio">سماعات وصوت</span><h3>سماعات أذن لاسلكية</h3><p>خفيفة للجيب والرياضة والمكالمات السريعة، مع علبة شحن ترافقك طوال اليوم. اسألنا عن الفرق بين العزل النشط والتصميم المفتوح قبل اختيارك.</p></div>
+    </article>
+    <article class="pcard" data-cat="acc">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80" alt="ساعة ذكية بيضاء">
+      <div class="b"><span class="cat acc">إكسسوارات</span><h3>ساعات ذكية</h3><p>شاشة واضحة تحت الشمس وتتبّع للنوم والرياضة وبطارية طويلة العمر — رفيق معصمك الذي يذكّرك بالحركة قبل أن يذكّرك بالرسائل.</p></div>
+    </article>
+    <article class="pcard" data-cat="acc">
+      <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1200&q=80" alt="سماعات ولوحة مفاتيح وماوس على مكتب">
+      <div class="b"><span class="cat acc">إكسسوارات</span><h3>لوحات مفاتيح وماوسات وإكسسوارات مكتب</h3><p>كل ما يكمل ركن عملك: لوحات مفاتيح ميكانيكية للي يكتبون طول اليوم، ماوسات مريحة، قواعد تبريد للابتوب، وأغطية وحمايات وشواحن أصلية.</p></div>
+    </article>
+    <article class="pcard" data-cat="audio">
+      <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=80" alt="سماعات رأس بيضاء">
+      <div class="b"><span class="cat audio">سماعات وصوت</span><h3>سماعات للمنزل والمكتب</h3><p>صوت دافئ وتصميم مريح لجلسات طويلة — للاجتماعات عن بُعد كما للموسيقى بعد الدوام. كاميرات ويب للاجتماعات الأوضح تجدها أيضاً في ركن العمل عن بُعد.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="why">
+  <h2>لماذا تكنو ستور؟</h2>
+  <p class="sub">لأن شراء جهاز تقني لا ينتهي عند الدفع — بل يبدأ عنده.</p>
+  <div class="grid3">
+    <div class="feat">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <h3>ضمان واضح منذ اليوم الأول</h3><p>كل جهاز يخرج معك بكتيّب ضمانه ورقمه التسلسلي موثّقاً. نصيحتنا الدائمة: صوّر الرقم التسلسلي واحفظه في هاتفك اليوم — ستحتاجه لو تعطّل جهازك، وخدمة الصيانة عندنا تبدأ من هذا الرقم.</p>
+    </div>
+    <div class="feat gold">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M3 8h13v9H3zM16 11h3l2 3v3h-5z"/><circle cx="7" cy="19" r="1.8"/><circle cx="18" cy="19" r="1.8"/></svg></div>
+      <h3>توصيل داخل المدينة</h3><p>اطلب برسالة أو بزيارة، ويصلك جهازك مفعّلاً ومجهّزاً إلى بابك داخل المدينة. وفي أيام التوصيل المجاني المعلنة شهرياً، تصلك الطلبات المؤهلة دون رسوم توصيل.</p>
+    </div>
+    <div class="feat navy">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5l3 2"/></svg></div>
+      <h3>نفعّله لك جاهزاً</h3><p>هاتفك الجديد يُفعّل أمامك، وتُركّب حمايته، وتُنقل بياناتك الأساسية — تغادر والجهاز يعمل، لا لتكتشف في البيت ما كان مخبأً في العلبة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="tips">
+  <h2>نصائح تقنية من فريق المتجر</h2>
+  <p class="sub">معرفة نشاركها لأن المتجر الخبير يُقاس بما يعطيه قبل البيع أيضاً.</p>
+  <div class="tips">
+    <article class="tip">
+      <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=80" alt="لابتوب مضيء في غرفة مظلمة">
+      <div class="b"><h3>٥ أخطاء تُبطئ لابتوبك</h3><p>امتلاء القرص، برامج بدء التشغيل، الغبار وحرارة المعالج، تحديثات مؤجلة، وذاكرة ممتلئة بالمتصفح. عالجها بالترتيب قبل أن تفكر بجهاز جديد — والحل الخامس لا يحتاج أي برنامج.</p></div>
+    </article>
+    <article class="tip">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=80" alt="هاتف ذكي على مكتب">
+      <div class="b"><h3>لا ترمِ علبة هاتفك الجديد</h3><p>داخل العلبة ثلاثة أشياء يرميها أغلب الناس: دبوس الشريحة، وغطاء حماية مجاني، وكتيّب الضمان — وهو أهمّها. سجّل رقم هاتفك التسلسلي منه في ملاحظاتك اليوم.</p></div>
+    </article>
+    <article class="tip">
+      <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1200&q=80" alt="لوحة مفاتيح وماوس وسماعات">
+      <div class="b"><h3>بطارية هاتفك تخلص بسرعة؟</h3><p>سطوع الشاشة والتطبيقات في الخلفية والإشارة الضعيفة أسباب تستنزف بطاريتك كل يوم — ولكل منها علاج بإعداد واحد. وعادة شحن واحدة منتشرة تقصّر عمر البطارية؛ اسألنا عنها في المتجر.</p></div>
+    </article>
+  </div>
+</section>
+
+<section id="poll">
+  <h2>شارك رأيك — فريقك؟</h2>
+  <p class="sub">سؤالنا الشهري الخفيف: لو عندك مبلغ واحد، ماذا تختار؟ صوتك يوجّه عروض الشهر القادم فعلاً.</p>
+  <div class="poll">
+    <button onclick="vote('phone')"><b>هاتف قوي للتصوير</b><span>كاميرا تلتقط يومك كما تراه عينك</span></button>
+    <button onclick="vote('game')"><b>جهاز ألعاب محمول</b><span>لعبك المفضل معك أينما كنت</span></button>
+  </div>
+  <div class="res" id="pollRes"></div>
+</section>
+
+<section id="contact">
+  <h2>تواصل معنا</h2>
+  <p class="sub">زرنا في المتجر، أو راسلنا — اسألنا عن أي جهاز تفكر بشرائه ونجاوبك بصراحة، حتى لو كانت النصيحة: لا تشترِ الآن.</p>
+  <div class="grid2">
+    <form class="contact" onsubmit="return submitContact(event)">
+      <label for="nm">الاسم</label>
+      <input id="nm" required placeholder="اسمك الكريم">
+      <label for="em">البريد الإلكتروني</label>
+      <input id="em" type="email" required dir="ltr" style="text-align:right" placeholder="you@example.com">
+      <label for="topic">موضوع الرسالة</label>
+      <select id="topic">
+        <option>استشارة شراء</option>
+        <option>سؤال عن منتج</option>
+        <option>الضمان والصيانة</option>
+        <option>طلب توصيل</option>
+      </select>
+      <label for="msg">رسالتك</label>
+      <textarea id="msg" rows="4" required placeholder="اكتب استخدامك وميزانيتك إن أحببت — كلما عرفنا أكثر، كانت النصيحة أدق."></textarea>
+      <button type="submit">أرسل الرسالة</button>
+      <div class="ok" id="contactOk"></div>
+    </form>
+    <div class="contact-box">
+      <b>بيانات التواصل</b><br>
+      البريد العام: <a href="mailto:hello@technostore.shop">hello@technostore.shop</a><br>
+      الدعم والصيانة: <a href="mailto:support@technostore.shop">support@technostore.shop</a><br>
+      طلبات التوصيل: <a href="mailto:orders@technostore.shop">orders@technostore.shop</a><br><br>
+      <b>خدمات داخل المتجر</b><br>
+      تفعيل الأجهزة الجديدة ونقل البيانات · تركيب الحمايات · فحص جهاز قبل التسليم · استشارات شراء مجانية في البث المباشر الشهري وأيام المتجر.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>تكنو ستور — متجر التقنية</b> · تقنية مختارة بعناية، جاهزة من أول تشغيل<br>
+  © تكنو ستور — جميع الحقوق محفوظة
+</footer>
+
+<script>
+function filterCat(cat, btn){
+  document.querySelectorAll('.filters button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+  document.querySelectorAll('.pcard').forEach(function(c){
+    c.classList.toggle('hide', cat !== 'all' && c.getAttribute('data-cat') !== cat);
+  });
+}
+function vote(choice){
+  var res = document.getElementById('pollRes');
+  res.style.display = 'block';
+  res.innerHTML = choice === 'phone'
+    ? 'صوّتَّ لفريق <b>هاتف التصوير القوي</b>! سجّلنا صوتك — تابع عروض الشهر القادم، فقد وجّهتَها للتو.'
+    : 'صوّتَّ لفريق <b>جهاز الألعاب المحمول</b>! سجّلنا صوتك — تابع عروض الشهر القادم، فقد وجّهتَها للتو.';
+}
+function submitContact(e){
+  e.preventDefault();
+  var name = document.getElementById('nm').value.trim();
+  var topic = document.getElementById('topic').value;
+  var ok = document.getElementById('contactOk');
+  ok.style.display = 'block';
+  ok.innerHTML = 'شكراً ' + name + '! وصلتنا رسالتك حول «' + topic + '» وسنردّ عليك على بريدك قريباً. لأي استعجال، راسلنا مباشرة على support@technostore.shop.';
+  return false;
+}
+</script>
+</body>
+</html>

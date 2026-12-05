@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيادة الابتسامة التخصصية لطب وتجميل الأسنان — احجز موعدك</title>
+<meta name="description" content="عيادة الابتسامة التخصصية لطب وتجميل الأسنان: زراعة وتقويم وتبييض الأسنان والحشوات التجميلية وطب أسنان الأطفال، مع حجز إلكتروني فوري.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B2447;--teal:#0e7c86;--teal-d:#095e66;--gold:#C9A227;--bg:#f4f8f8;--card:#fff;--muted:#5b6b7a;--line:#d7e6e6;--danger:#c0392b}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:#1c2b3a;line-height:1.7}
+img{max-width:100%;display:block}
+header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.nav{max-width:1120px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);font-size:19px;line-height:1.3}
+.logo small{display:block;color:var(--teal);font-size:12px;font-weight:700}
+.tooth{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--teal),var(--navy));display:grid;place-items:center;flex:none}
+nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap;font-size:15px}
+nav a{color:var(--navy);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--teal)}
+.hero{background:linear-gradient(135deg,var(--navy),#123a6e 55%,var(--teal-d));color:#fff}
+.hero-in{max-width:1120px;margin:0 auto;padding:44px 16px;display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+@media(max-width:820px){.hero-in{grid-template-columns:1fr}}
+.hero h1{font-size:32px;line-height:1.35;margin-bottom:12px}
+.hero h1 span{color:var(--gold)}
+.hero p{opacity:.93;font-size:16px;margin-bottom:20px}
+.hero img{border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.3);width:100%;height:320px;object-fit:cover}
+.btn{background:var(--teal);color:#fff;border:none;border-radius:12px;padding:13px 28px;font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--teal-d)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+section{padding:38px 0 6px}
+h2.sec{font-size:25px;color:var(--navy);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{color:var(--navy);margin-bottom:6px;font-size:17px}
+.card p{color:var(--muted);font-size:14px}
+.num-badge{width:38px;height:38px;border-radius:50%;background:#e6f4f4;color:var(--teal-d);display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.gallery figure{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.gallery img{width:100%;height:210px;object-fit:cover}
+.gallery figcaption{padding:10px 14px;font-size:14px;color:var(--navy);font-weight:700}
+.step-title{display:flex;align-items:center;gap:10px;margin:26px 0 14px;font-size:20px;color:var(--navy)}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:7px 18px;cursor:pointer;font-family:inherit;font-size:15px}
+.chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.doctors{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:14px}
+.doc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;transition:.15s}
+.doc:hover{border-color:var(--teal);transform:translateY(-2px)}
+.doc.sel{border-color:var(--teal);box-shadow:0 8px 24px rgba(14,124,134,.18)}
+.avatar{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--teal));color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;margin-bottom:10px}
+.doc h3{font-size:17px;color:var(--navy)}
+.doc .spec{color:var(--teal-d);font-weight:bold;font-size:14px}
+.doc .meta{font-size:13px;color:var(--muted);margin-top:6px}
+.doc .fee{margin-top:10px;display:inline-block;background:#e6f4f4;color:var(--teal-d);border-radius:8px;padding:3px 10px;font-weight:bold;font-size:14px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.day{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center;cursor:pointer;font-family:inherit}
+.day.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.day.off{opacity:.45;cursor:not-allowed;background:#eef2f1}
+.day .dow{font-size:13px}.day .dnum{font-size:20px;font-weight:bold}.day .dmon{font-size:12px}
+.slots-head{font-weight:bold;color:var(--navy);margin:16px 0 8px}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 16px;cursor:pointer;font-family:inherit;font-size:15px}
+.slot.sel{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slot.taken{background:#f3e6e4;color:var(--danger);border-color:#e5c4c0;text-decoration:line-through;cursor:not-allowed}
+.hint{color:var(--muted);font-size:14px;margin-top:8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+label{display:block;font-weight:bold;font-size:14px;margin-bottom:5px;color:var(--navy)}
+input,textarea{width:100%;border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;background:#fff}
+input:focus,textarea:focus{outline:none;border-color:var(--teal)}
+.err{color:var(--danger);font-size:13px;min-height:18px;margin-top:4px}
+.btn.ghost{background:#fff;color:var(--danger);border:2px solid #e5c4c0;padding:7px 16px;font-size:14px}
+.summary{background:#eef7ff;border:1px dashed var(--navy);border-radius:12px;padding:14px;font-size:15px}
+.ticket{display:none;background:linear-gradient(135deg,#fff,#f2fbf9);border:2px solid var(--teal);border-radius:16px;padding:22px;margin-top:16px;text-align:center}
+.ticket.show{display:block}
+.ticket .num{font-size:30px;font-weight:bold;color:var(--navy)}
+.ticket .num b{color:var(--teal-d)}
+.ticket p{color:var(--muted)}
+.booking{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px;background:#fff;flex-wrap:wrap}
+.empty{color:var(--muted);text-align:center;padding:20px;border:1px dashed var(--line);border-radius:12px;background:#fff;margin-top:10px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.contact-grid{grid-template-columns:1fr}}
+footer{background:var(--navy);color:#dbe6f2;text-align:center;padding:24px 14px;font-size:14px;margin-top:44px}
+footer b{color:var(--gold)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:12px;font-size:15px;transition:.3s;z-index:50}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.ok{display:none;background:#e6f8f1;border:1.5px solid var(--teal);color:#065f46;border-radius:12px;padding:14px;margin-top:14px;font-weight:700}
+</style>
+</head>
+<body>
+<header class="top"><div class="nav">
+<div class="logo"><div class="tooth"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3c-1.5-1.6-3.4-2-5-1.4C4.6 2.4 3.5 4.6 4 7c.4 2 1.3 3.4 1.8 5.2.4 1.6.7 5.8 2.2 5.8 1.4 0 1.2-3.4 4-3.4s2.6 3.4 4 3.4c1.5 0 1.8-4.2 2.2-5.8.5-1.8 1.4-3.2 1.8-5.2.5-2.4-.6-4.6-3-5.4C15.4 1 13.5 1.4 12 3z" fill="#fff"/></svg></div><div>عيادة الابتسامة التخصصية<small>لطب وتجميل الأسنان</small></div></div>
+<nav><ul><li><a href="#about">من نحن</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#gallery">العيادة</a></li><li><a href="#booking">احجز موعداً</a></li><li><a href="#contact">تواصل معنا</a></li></ul></nav>
+</div></header>
+
+<div class="hero"><div class="hero-in">
+<div>
+<h1>ابتسامة صحية وجميلة… <span>تبدأ من هنا</span></h1>
+<p>في عيادة الابتسامة التخصصية نجمع بين خبرة أطباء الأسنان وأحدث تقنيات التشخيص والعلاج: زراعة وتقويم وتبييض وحشوات تجميلية وعناية متكاملة بأسنان الأطفال — واحجز موعدك إلكترونياً في دقائق مع تأكيد فوري برقم حجز.</p>
+<a class="btn gold" href="#booking">احجز موعدك الآن</a>
+</div>
+<img src="https://kova.uk.com/wp-content/uploads/2025/10/benyamin-bohlouli-LQ698TTvGpA-unsplash-1024x684.jpg" alt="غرفة علاج حديثة داخل عيادة الابتسامة التخصصية">
+</div></div>
+
+<main class="wrap">
+<section id="about"><h2 class="sec">من نحن</h2>
+<p class="sub">عيادة متخصصة في طب وتجميل الأسنان، تعمل بأقسام مجهزة وغرف تعقيم مستقلة وبروتوكولات سلامة صارمة في كل إجراء.</p>
+<div class="grid">
+<div class="card"><div class="num-badge">1</div><h3>تشخيص دقيق أولاً</h3><p>نبدأ كل خطة علاج بفحص شامل وتصوير رقمي، ونشرح للمريض الخيارات والمراحل والكلفة قبل البدء بأي إجراء.</p></div>
+<div class="card"><div class="num-badge">2</div><h3>تعقيم وسلامة</h3><p>أدوات معقّمة ومغلّفة لكل مريض، وتعقيم كامل لغرف العلاج بين المواعيد وفق بروتوكولات مكافحة العدوى.</p></div>
+<div class="card"><div class="num-badge">3</div><h3>علاج لطيف للأطفال</h3><p>قسم مخصص لطب أسنان الأطفال بأسلوب هادئ يبني ثقة الطفل ويحوّل زيارة طبيب الأسنان إلى تجربة مريحة.</p></div>
+<div class="card"><div class="num-badge">4</div><h3>متابعة بعد العلاج</h3><p>مواعيد مراجعة دورية وتذكير بالفحص الدوري، وخطة عناية منزلية واضحة للحفاظ على نتيجة العلاج.</p></div>
+</div></section>
+
+<section id="services"><h2 class="sec">خدماتنا</h2><p class="sub">خدمات متكاملة لصحة الفم وجمال الابتسامة لجميع أفراد العائلة.</p>
+<div class="grid">
+<div class="card"><h3>زراعة الأسنان</h3><p>تعويض الأسنان المفقودة بغرسات ثابتة تعيد وظيفة المضغ ومظهر السن الطبيعي، بخطة علاج على مراحل واضحة.</p></div>
+<div class="card"><h3>تقويم الأسنان</h3><p>تصحيح اصطفاف الأسنان وإطباق الفكين بالتقويم المعدني أو الشفاف، للأطفال والبالغين، مع متابعة دورية منتظمة.</p></div>
+<div class="card"><h3>تبييض الأسنان</h3><p>تبييض احترافي آمن على المينا يمنح ابتسامتك إشراقاً واضحاً، مع إرشادات للحفاظ على النتيجة أطول فترة ممكنة.</p></div>
+<div class="card"><h3>الحشوات التجميلية</h3><p>ترميم الأسنان المتسوسة أو المكسورة بحشوات بلون السن الطبيعي، وعلاج جذور دقيق بأجهزة حديثة.</p></div>
+<div class="card"><h3>طب أسنان الأطفال</h3><p>فحص ووقاية وعلاج مصمم للأطفال: تطبيق الفلورايد، الحشوات الوقائية، وعلاج التسوس في أجواء مريحة وودودة.</p></div>
+<div class="card"><h3>تنظيف وتلميع وفحص دوري</h3><p>إزالة الجير والتصبغات وتلميع الأسنان، مع فحص دوري شامل للثة والفم للكشف المبكر عن أي مشكلة.</p></div>
+</div></section>
+
+<section id="gallery"><h2 class="sec">جولة في العيادة</h2><p class="sub">غرف علاج حديثة، وقاعة استقبال مريحة، وتجهيزات مصممة لراحتك وسلامتك.</p>
+<div class="gallery">
+<figure><img src="https://www.chinadental.org/clinic.jpg" alt="غرفة علاج أسنان مجهزة بأحدث الأجهزة"><figcaption>غرف علاج مجهزة بالكامل</figcaption></figure>
+<figure><img src="https://dentalparadiso.com.au/wp-content/uploads/2025/06/Dental-paradiso-Gummy-Smiles-06.webp" alt="طبيب أسنان يعالج مريضاً في العيادة"><figcaption>علاج دقيق بأيدي أطبائنا</figcaption></figure>
+<figure><img src="https://odontosingo.com.br/wp-content/uploads/elementor/thumbs/dentist-and-her-assistant-doing-their-work-in-dentist-s-clinic-r34uwp660mlhilqc84rtitdimyn96jsjmq7qidnm8o.jpg" alt="فريق العيادة أثناء علاج أحد المراجعين"><figcaption>فريق عمل متكامل في كل جلسة</figcaption></figure>
+<figure><img src="https://www.drsoumyadeepdutta.com/homepage/clinic-gallery/m-gallery-waiting.webp" alt="قاعة الاستقبال والانتظار في العيادة"><figcaption>استقبال وقاعة انتظار مريحة</figcaption></figure>
+<figure><img src="https://www.thehawkinspractice.com/images/pods/white.jpg?1" alt="ابتسامة مشرقة وأسنان بيضاء صحية"><figcaption>هدفنا: ابتسامة تليق بك</figcaption></figure>
+</div></section>
+
+<section id="booking"><h2 class="sec">حجز المواعيد</h2><p class="sub">السبت – الخميس: 9 صباحاً – 9 مساءً. الحجز متاح للأيام الأربعة عشر القادمة.</p>
+<h3 class="step-title"><span class="step-num">1</span> اختر التخصص والطبيب</h3>
+<div class="filters" id="filters"></div>
+<div class="doctors" id="doctors"></div>
+<h3 class="step-title"><span class="step-num">2</span> اختر اليوم والوقت</h3>
+<div class="days" id="days"></div>
+<div id="slotsArea"><p class="hint">اختر طبيباً ويوماً لعرض الفترات المتاحة.</p></div>
+<h3 class="step-title"><span class="step-num">3</span> بيانات الحجز</h3>
+<div class="panel">
+<div class="summary" id="summary">لم يتم اختيار موعد بعد — أكمل الخطوتين 1 و 2 أولاً.</div>
+<div class="grid2" style="margin-top:16px">
+<div><label for="pname">اسم المريض *</label><input id="pname" type="text" placeholder="مثال: سارة الحلبي" autocomplete="name"><div class="err" id="eName"></div></div>
+<div><label for="pphone">رقم الهاتف *</label><input id="pphone" type="tel" placeholder="09xxxxxxxx" autocomplete="tel" dir="ltr" style="text-align:right"><div class="err" id="ePhone"></div></div>
+</div>
+<div style="margin-top:6px"><label for="preason">سبب الزيارة (اختياري)</label><textarea id="preason" rows="2" placeholder="صف باختصار سبب المراجعة..."></textarea></div>
+<div style="margin-top:16px;text-align:center"><button class="btn" id="confirmBtn" disabled>تأكيد الحجز</button></div>
+<div class="ticket" id="ticket"><p>تم تأكيد حجزك بنجاح</p><div class="num">رقم الحجز: <b id="ticketNum"></b></div><p id="ticketDetail"></p><p style="margin-top:6px">يرجى الحضور قبل الموعد بـ 10 دقائق وإبراز رقم الحجز عند الاستقبال.</p></div>
+</div>
+<h3 class="step-title"><span class="step-num">4</span> حجوزاتي</h3>
+<div id="myBookings"></div>
+</section>
+
+<section id="contact"><h2 class="sec">تواصل معنا</h2><p class="sub">يسعدنا استقبال استفساراتك وحجوزاتك عبر البريد الإلكتروني أو استمارة التواصل.</p>
+<div class="contact-grid">
+<div class="card"><h3>بيانات التواصل</h3><p>البريد الإلكتروني: <a href="mailto:info@smileclinic.com" dir="ltr">info@smileclinic.com</a><br>للحجوزات: <a href="mailto:booking@smileclinic.com" dir="ltr">booking@smileclinic.com</a><br><br>ساعات العمل: السبت – الخميس، 9 صباحاً – 9 مساءً<br>الجمعة: عطلة</p></div>
+<form class="card" id="contactForm"><label for="cname">الاسم</label><input id="cname" required placeholder="اسمك الكريم"><label for="cmsg" style="margin-top:10px">رسالتك</label><textarea id="cmsg" rows="3" required placeholder="كيف يمكننا مساعدتك؟"></textarea><button class="btn" type="submit" style="margin-top:14px;width:100%">إرسال الرسالة</button><div class="ok" id="contactOk"></div></form>
+</div></section>
+</main>
+<footer><p><b>عيادة الابتسامة التخصصية لطب وتجميل الأسنان</b></p><p style="margin-top:6px;opacity:.85">© عيادة الابتسامة التخصصية لطب وتجميل الأسنان — جميع الحقوق محفوظة.</p></footer>
+<div class="toast" id="toast"></div>
+<script>
+var DOCTORS=[
+ {id:'d1',name:'د. ليلى حداد',spec:'زراعة الأسنان',initial:'ل',days:[0,1,2,3,4],dur:30,fee:25,exp:'استشارية زراعة الأسنان — متخصصة في الغرسات الفورية والتركيبات الثابتة وخطط التعويض الكاملة.'},
+ {id:'d2',name:'د. عمر الشامي',spec:'تقويم الأسنان',initial:'ع',days:[0,1,3,4,6],dur:20,fee:30,exp:'استشاري تقويم الأسنان والفكين — خبرة في التقويم الشفاف والمعدني للأطفال والبالغين.'},
+ {id:'d3',name:'د. رنا قاسم',spec:'طب أسنان الأطفال',initial:'ر',days:[0,1,2,3,6],dur:25,fee:20,exp:'استشارية طب أسنان الأطفال — وقاية وعلاج بأسلوب لطيف يبني ثقة الطفل منذ الزيارة الأولى.'},
+ {id:'d4',name:'د. كريم ناصر',spec:'تجميل الأسنان',initial:'ك',days:[1,2,3,4,6],dur:30,fee:35,exp:'استشاري تجميل الأسنان — متخصص في الحشوات التجميلية والقشرة الخزفية وتصميم الابتسامة.'},
+ {id:'d5',name:'د. هبة سليمان',spec:'علاج الجذور والتبييض',initial:'ه',days:[0,2,4,6],dur:20,fee:30,exp:'استشارية علاج الجذور وتبييض الأسنان — علاج دقيق مجهري وتبييض احترافي آمن على المينا.'}
+];
+var SPECS=['الكل','زراعة الأسنان','تقويم الأسنان','طب أسنان الأطفال','تجميل الأسنان','علاج الجذور والتبييض'];
+var MORNING=['09:00','09:30','10:00','10:30','11:00','11:30'];
+var EVENING=['16:00','16:30','17:00','17:30','18:00','18:30','19:00'];
+var DOW=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+var MONTHS=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+function seedTaken(docId,off,time){var h=0,s=docId+off+time;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%997;}return h%5===0;}
+var state={spec:'الكل',doc:null,dateOff:null,time:null};
+var taken={};var bookings=[];var seq=1000;
+function key(docId,off,time){return docId+'|'+off+'|'+time;}
+function isTaken(docId,off,time){return taken[key(docId,off,time)]||seedTaken(docId,off,time);}
+function dateFor(off){var d=new Date();d.setDate(d.getDate()+off);return d;}
+function fmtDate(off){var d=dateFor(off);return DOW[d.getDay()]+' '+d.getDate()+' '+MONTHS[d.getMonth()];}
+function renderFilters(){var el=document.getElementById('filters');el.innerHTML='';SPECS.forEach(function(s){var b=document.createElement('button');b.className='chip'+(state.spec===s?' active':'');b.textContent=s==='الكل'?'كل التخصصات':s;b.onclick=function(){state.spec=s;if(state.doc&&s!=='الكل'&&docById(state.doc).spec!==s){state.doc=null;state.time=null;}renderAll();};el.appendChild(b);});}
+function docById(id){for(var i=0;i<DOCTORS.length;i++)if(DOCTORS[i].id===id)return DOCTORS[i];return null;}
+function renderDoctors(){var el=document.getElementById('doctors');el.innerHTML='';DOCTORS.filter(function(d){return state.spec==='الكل'||d.spec===state.spec;}).forEach(function(d){var daysTxt=d.days.map(function(x){return DOW[x];}).join('، ');var card=document.createElement('div');card.className='doc'+(state.doc===d.id?' sel':'');card.innerHTML='<div class="avatar">'+d.initial+'</div><h3>'+d.name+'</h3><div class="spec">'+d.spec+'</div><p class="meta">'+d.exp+'</p><p class="meta">أيام الدوام: '+daysTxt+'<br>مدة الكشف: '+d.dur+' دقيقة</p><span class="fee">رسوم الكشف: $'+d.fee+'</span>';card.onclick=function(){state.doc=d.id;state.time=null;renderAll();};el.appendChild(card);});}
+function renderDays(){var el=document.getElementById('days');el.innerHTML='';var doc=docById(state.doc);for(var off=0;off<14;off++){var d=dateFor(off);var works=doc?doc.days.indexOf(d.getDay())>=0:true;var isFri=d.getDay()===5;var b=document.createElement('button');b.className='day'+(state.dateOff===off?' sel':'')+((!works||isFri)?' off':'');b.innerHTML='<div class="dow">'+DOW[d.getDay()]+'</div><div class="dnum">'+d.getDate()+'</div><div class="dmon">'+MONTHS[d.getMonth()]+'</div>';if(!works||isFri){b.disabled=true;b.title=isFri?'عطلة الجمعة':(doc?'الطبيب لا يداوم هذا اليوم':'');}(function(o){b.onclick=function(){state.dateOff=o;state.time=null;renderAll();};})(off);el.appendChild(b);}}
+function renderSlots(){var area=document.getElementById('slotsArea');if(!state.doc||state.dateOff===null){area.innerHTML='<p class="hint">اختر طبيباً ويوماً لعرض الفترات المتاحة.</p>';return;}area.innerHTML='';[['صباحاً',MORNING],['مساءً',EVENING]].forEach(function(group){var h=document.createElement('div');h.className='slots-head';h.textContent=group[0];area.appendChild(h);var row=document.createElement('div');row.className='slots';group[1].forEach(function(t){var tk=isTaken(state.doc,state.dateOff,t);var b=document.createElement('button');b.className='slot'+(tk?' taken':'')+(state.time===t?' sel':'');b.textContent=t+(tk?' (محجوز)':'');b.disabled=tk;b.onclick=function(){state.time=t;renderAll();};row.appendChild(b);});area.appendChild(row);});}
+function renderSummary(){var s=document.getElementById('summary'),btn=document.getElementById('confirmBtn');if(state.doc&&state.dateOff!==null&&state.time){var d=docById(state.doc);s.innerHTML='الموعد المختار: <b>'+d.name+'</b> — '+d.spec+' — '+fmtDate(state.dateOff)+' — الساعة <b>'+state.time+'</b> — رسوم الكشف $'+d.fee;btn.disabled=false;}else{s.textContent='لم يتم اختيار موعد بعد — أكمل الخطوتين 1 و 2 أولاً.';btn.disabled=true;}}
+function renderBookings(){var el=document.getElementById('myBookings');if(!bookings.length){el.innerHTML='<div class="empty">لا توجد حجوزات بعد في هذه الجلسة. أكمل الخطوات أعلاه لإجراء أول حجز.</div>';return;}el.innerHTML='';bookings.forEach(function(bk){var div=document.createElement('div');div.className='booking';div.innerHTML='<div><b>حجز رقم '+bk.num+'</b> — '+bk.patient+'<br>'+bk.docName+' ('+bk.spec+') — '+bk.dateTxt+' — الساعة '+bk.time+'<br><span style="color:#5b6b7a;font-size:13px">الهاتف: '+bk.phone+(bk.reason?' — سبب الزيارة: '+bk.reason:'')+'</span></div>';var btn=document.createElement('button');btn.className='btn ghost';btn.textContent='إلغاء الحجز';btn.onclick=function(){cancelBooking(bk.num);};div.appendChild(btn);el.appendChild(div);});}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.className='toast show';setTimeout(function(){t.className='toast';},2600);}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+document.getElementById('confirmBtn').onclick=function(){
+ var name=document.getElementById('pname').value.trim();var phone=document.getElementById('pphone').value.trim();var reason=document.getElementById('preason').value.trim();var ok=true;
+ document.getElementById('eName').textContent='';document.getElementById('ePhone').textContent='';
+ if(name.length<3){document.getElementById('eName').textContent='يرجى إدخال اسم المريض كاملاً.';ok=false;}
+ if(!/^[+\d][\d\s-]{7,15}$/.test(phone)){document.getElementById('ePhone').textContent='يرجى إدخال رقم هاتف صحيح (أرقام فقط، 8 أرقام على الأقل).';ok=false;}
+ if(!ok||!state.doc||state.dateOff===null||!state.time)return;
+ if(isTaken(state.doc,state.dateOff,state.time)){toast('عذراً، هذه الفترة حُجزت للتو. اختر فترة أخرى.');renderAll();return;}
+ seq++;var num='SM-'+seq;var d=docById(state.doc);
+ var bk={num:num,patient:esc(name),phone:esc(phone),reason:esc(reason),docId:d.id,docName:d.name,spec:d.spec,off:state.dateOff,dateTxt:fmtDate(state.dateOff),time:state.time};
+ bookings.push(bk);taken[key(d.id,bk.off,bk.time)]=true;
+ var tk=document.getElementById('ticket');tk.className='ticket show';document.getElementById('ticketNum').textContent=num;document.getElementById('ticketDetail').textContent=bk.patient+' — '+d.name+' — '+bk.dateTxt+' — الساعة '+bk.time;
+ state.time=null;document.getElementById('pname').value='';document.getElementById('pphone').value='';document.getElementById('preason').value='';
+ renderAll();toast('تم تأكيد الحجز '+num+' بنجاح');
+};
+function cancelBooking(num){for(var i=0;i<bookings.length;i++){if(bookings[i].num===num){delete taken[key(bookings[i].docId,bookings[i].off,bookings[i].time)];bookings.splice(i,1);break;}}document.getElementById('ticket').className='ticket';renderAll();toast('تم إلغاء الحجز '+num+' وتحرير الفترة');}
+function renderAll(){renderFilters();renderDoctors();renderDays();renderSlots();renderSummary();renderBookings();}
+renderAll();
+document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();var ok=document.getElementById('contactOk');ok.style.display='block';ok.textContent='شكراً لتواصلك مع عيادة الابتسامة التخصصية. استلمنا رسالتك وسنرد عليك عبر البريد الإلكتروني في أقرب وقت خلال ساعات العمل.';});
+</script>
+</body>
+</html>

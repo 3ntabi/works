@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبتة — عصير طبيعي مضغوط على البارد</title>
+<meta name="description" content="نبتة: عصير طبيعي مضغوط على البارد من فواكه وخضار موسمية، بلا سكر مضاف وبلا مواد حافظة. من الأرض… إلى يومك.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B2447;--navy2:#12315f;--green:#00B37E;--green-d:#00875f;--gold:#C9A227;--ivory:#F6EFE3;--bg:#f7f5ef;--card:#fff;--ink:#1a2433;--muted:#5b6b80;--line:#e3ddcd}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:var(--green-d)}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 2px 12px rgba(11,36,71,.25)}
+.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding:12px 18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:#fff;text-decoration:none}
+.brand svg{flex:none}
+.nav nav{display:flex;gap:16px;flex-wrap:wrap;margin-inline-start:auto}
+.nav nav a{color:#d7e2f0;text-decoration:none;font-size:15px}
+.nav nav a:hover{color:#3ce6ae}
+.cta{background:var(--green);color:#fff!important;padding:7px 18px;border-radius:999px;font-weight:700}
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#0d4d3a 100%);color:#fff;padding:56px 20px 64px;position:relative;overflow:hidden}
+.hero-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+@media(max-width:860px){.hero-in{grid-template-columns:1fr}}
+.hero h1{font-size:44px;line-height:1.3;margin-bottom:12px}
+.hero h1 .g{color:#3ce6ae}
+.hero p{color:#d7e2f0;font-size:17px;max-width:560px}
+.hero .slogan{display:inline-block;margin-top:18px;background:rgba(201,162,39,.18);border:1px solid var(--gold);color:#f3e5b8;border-radius:999px;padding:5px 18px;font-weight:700}
+.hero img{width:100%;height:420px;object-fit:cover;border-radius:18px;border:4px solid rgba(255,255,255,.25)}
+.btns{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 26px;font-size:15.5px}
+.btn-g{background:var(--green);color:#fff}
+.btn-o{border:1.5px solid #fff;color:#fff}
+main{max-width:1180px;margin:0 auto;padding:36px 18px 10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:32px 28px;margin-bottom:26px;box-shadow:0 2px 10px rgba(11,36,71,.05)}
+h2{color:var(--navy);font-size:27px;margin-bottom:6px;border-bottom:3px solid var(--green);display:inline-block;padding-bottom:4px}
+.sub{color:var(--muted);margin-bottom:22px;font-size:15.5px}
+h3{color:var(--navy);font-size:19px;margin-bottom:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:860px){.grid3,.grid2{grid-template-columns:1fr}}
+.feat{background:var(--ivory);border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;padding:20px}
+.feat .ic{width:46px;height:46px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.feat p{font-size:14.5px;color:var(--muted)}
+.feat.gold{border-top-color:var(--gold)}.feat.gold .ic{background:var(--gold)}
+.feat.navy{border-top-color:var(--navy)}.feat.navy .ic{background:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{font-family:inherit;cursor:pointer;border:1.5px solid var(--green-d);background:#fff;color:var(--green-d);border-radius:999px;padding:8px 20px;font-size:15px;font-weight:700}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.flavor{display:none;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:center}
+.flavor.on{display:grid}
+@media(max-width:860px){.flavor{grid-template-columns:1fr}}
+.flavor img{width:100%;height:340px;object-fit:cover;border-radius:14px}
+.flavor ul{margin-inline-start:18px;color:var(--muted);font-size:15px}
+.flavor .offer{display:inline-block;margin-top:12px;background:#fdf6dd;border:1px solid var(--gold);color:#6b5410;border-radius:8px;padding:6px 14px;font-size:14px;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.pcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pcard img{width:100%;height:190px;object-fit:cover;display:block}
+.pcard .b{padding:16px 18px}
+.pcard p{font-size:14.5px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:var(--navy);color:#fff;border-radius:12px;padding:18px;text-align:center;font-size:14.5px}
+.step b{display:block;font-size:26px;color:#3ce6ae;margin-bottom:4px}
+.step:nth-child(2){background:#17406e}.step:nth-child(3){background:#00795a}.step:nth-child(4){background:#8f6f10}
+figure.story img{width:100%;height:100%;min-height:300px;object-fit:cover;border-radius:14px}
+.calc{background:var(--ivory);border:1px dashed var(--green-d);border-radius:14px;padding:22px}
+.calc label{display:block;font-weight:700;color:var(--navy);margin:12px 0 6px;font-size:15px}
+.calc select,.calc input{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.calc .out{margin-top:18px;background:#fff;border:1px solid var(--green);border-radius:10px;padding:14px 18px;font-size:16px}
+.calc .out b{color:var(--green-d);font-size:20px}
+form.order label{display:block;font-weight:700;color:var(--navy);margin:12px 0 6px;font-size:15px}
+form.order input,form.order select,form.order textarea{width:100%;font-family:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}
+form.order button{margin-top:18px;background:var(--green);color:#fff;border:0;font-family:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:12px 34px;cursor:pointer}
+.ok{display:none;margin-top:16px;background:#eafaf3;border:1px solid var(--green);border-radius:10px;padding:14px 18px}
+.contact-box{background:var(--navy);color:#d7e2f0;border-radius:14px;padding:24px}
+.contact-box b{color:#fff}
+.contact-box a{color:#3ce6ae}
+footer{background:var(--navy);color:#cfe0f2;text-align:center;padding:28px 18px;font-size:14px}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="nav">
+    <a class="brand" href="#">
+      <svg width="40" height="40" viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="88" fill="#12315f"/><circle cx="95" cy="95" r="80" fill="none" stroke="#C9A227" stroke-width="4"/><path d="M95 128 C95 96 95 74 95 52" stroke="#00B37E" stroke-width="9" stroke-linecap="round"/><path d="M95 84 C74 84 60 70 58 50 C80 52 94 64 95 84 Z" fill="#00B37E"/><path d="M95 72 C114 72 128 60 131 42 C111 43 97 54 95 72 Z" fill="#3ce6ae"/><circle cx="95" cy="140" r="8" fill="#C9A227"/></svg>
+      نبتة
+    </a>
+    <nav>
+      <a href="#product">المنتج</a>
+      <a href="#flavors">نكهاتنا</a>
+      <a href="#care">العصر على البارد</a>
+      <a href="#story">قصتنا</a>
+      <a href="#order" class="cta">اطلب الآن</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>عصير طبيعي مضغوط على البارد،<br><span class="g">من فواكه وخضار الموسم</span></h1>
+      <p>«نبتة» عصير طبيعي يُعصر صباحاً من فواكه وخضار موسمية طازجة، بلا سكر مضاف وبلا مواد حافظة — ويصلك في اليوم نفسه كما هو، بنكهته الطبيعية الكاملة.</p>
+      <span class="slogan">من الأرض… إلى يومك</span>
+      <div class="btns">
+        <a class="btn btn-g" href="#flavors">اكتشف النكهات</a>
+        <a class="btn btn-o" href="#order">اطلب عبوتك الأولى</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=1200&q=80" alt="عصير أخضر طبيعي مع الكيوي والخيار والسبانخ">
+  </div>
+</div>
+
+<main>
+
+<section id="product">
+  <h2>المنتج وفوائده</h2>
+  <p class="sub">ثلاث حقائق بسيطة تصنع كل عبوة من «نبتة» — بلا ادعاءات كبيرة، وبلا إضافات لا تحتاجها.</p>
+  <div class="grid3">
+    <div class="feat">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21c-4 0-7-3-7-8 0-4 3-8 7-11 4 3 7 7 7 11 0 5-3 8-7 8z"/><path d="M12 21v-8"/></svg></div>
+      <h3>مكونات موسمية حقيقية</h3>
+      <p>فواكه وخضار الموسم تُختار طازجة كل صباح، وتدخل العصّارة كما هي — فتتغيّر تشكيلة النكهات مع تغيّر المواسم وتبقى النكهة صادقة.</p>
+    </div>
+    <div class="feat gold">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+      <h3>يُعصر صباحاً ويصلك اليوم</h3>
+      <p>لا تخزين طويل ولا رفوف: تُعصر العبوات في صباح يوم التوصيل نفسه، لتصلك بنكهة الفاكهة كما خرجت من العصّارة تماماً.</p>
+    </div>
+    <div class="feat navy">
+      <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div>
+      <h3>بلا سكر مضاف وبلا مواد حافظة</h3>
+      <p>الحلاوة من الفاكهة نفسها، والحفظ من التبريد والعصر الطازج اليومي. ما تقرأه على العبوة هو كل ما في داخلها — لا أكثر.</p>
+    </div>
+  </div>
+</section>
+
+<section id="flavors">
+  <h2>المجموعة — أربع نكهات موسمية</h2>
+  <p class="sub">اختر نكهة لعرض مكوناتها. كل نكهة تُعصر على البارد وتُعبّأ في عبوات جاهزة للشرب مباشرة.</p>
+  <div class="tabs" role="tablist">
+    <button class="on" onclick="showFlavor('f1',this)">الأخضر اليومي</button>
+    <button onclick="showFlavor('f2',this)">برتقال وجزر</button>
+    <button onclick="showFlavor('f3',this)">شمندر وتوت</button>
+    <button onclick="showFlavor('f4',this)">تشكيلة المواسم</button>
+  </div>
+
+  <div class="flavor on" id="f1">
+    <img src="https://images.unsplash.com/photo-1610970881699-44a5587cabec?auto=format&fit=crop&w=1200&q=80" alt="عصير أخضر بالكيوي والسبانخ والخيار">
+    <div>
+      <h3>الأخضر اليومي — تفاح، سبانخ وخيار</h3>
+      <p style="color:var(--muted)">نكهتنا الأساسية والأقرب لروح «نبتة»: خفيفة ومنعشة، حلاوتها من التفاح وخضرتها من السبانخ والخيار والكيوي. بداية صباح خفيفة قبل الفطور أو رفيق هادئ بعد التمرين.</p>
+      <ul><li>المكونات: تفاح، سبانخ، خيار، كيوي، لمسة نعناع</li><li>الطابع: خفيف، منعش، متوازن</li><li>الأفضل مع: صباحات العمل وأيام الحركة</li></ul>
+    </div>
+  </div>
+
+  <div class="flavor" id="f2">
+    <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=1200&q=80" alt="كوب عصير برتقال طبيعي طازج">
+    <div>
+      <h3>برتقال وجزر — مع زنجبيل</h3>
+      <p style="color:var(--muted)">المشرقة بلون الشمس: برتقال موسمي وجزر حلو، يوقظهما الزنجبيل الطازج بلسعة خفيفة في النهاية. النكهة التي يبدأ بها أغلب عملائنا تعارفهم مع «نبتة».</p>
+      <ul><li>المكونات: برتقال، جزر، زنجبيل طازج</li><li>الطابع: مشرق، دافئ، منشّط</li><li>الأفضل مع: الفطور ومائدة العائلة</li></ul>
+      <span class="offer">عرض الإطلاق: اشترِ عبوتين واحصل على الثالثة مجاناً — بالكود NABTA1</span>
+    </div>
+  </div>
+
+  <div class="flavor" id="f3">
+    <img src="https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?auto=format&fit=crop&w=1200&q=80" alt="عصير توت وشمندر بلون بنفسجي غني">
+    <div>
+      <h3>شمندر وتوت — مع تفاح</h3>
+      <p style="color:var(--muted)">العميقة بلونها وطعمها: شمندر ترابي غني يوازنه التفاح، وتوت موسمي يمنحها حموضة لطيفة. نكهة تفاجئ من يجرّبها أول مرة — وتصبح سريعاً جزءاً من الفطور.</p>
+      <ul><li>المكونات: شمندر، تفاح، توت موسمي</li><li>الطابع: غني، عميق، مفاجئ</li><li>الأفضل مع: الفطور وأيام الرياضة</li></ul>
+    </div>
+  </div>
+
+  <div class="flavor" id="f4">
+    <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?auto=format&fit=crop&w=1200&q=80" alt="تشكيلة عبوات عصير طبيعي بألوان مختلفة">
+    <div>
+      <h3>تشكيلة المواسم — أناناس ونعناع ورفاقها</h3>
+      <p style="color:var(--muted)">لأن الموسم لا يتكرر مرتين: تشكيلة متجددة تضم أناناساً ونعناعاً وما يجود به السوق كل أسبوع. اطلب التشكيلة ودع الموسم يختار لك — أو اختر نكهاتك بنفسك عبوة عبوة.</p>
+      <ul><li>المكونات: بحسب الموسم — تُعلن أسبوعياً</li><li>الطابع: متجدد، فضولي، خفيف</li><li>الأفضل مع: من يحب التجربة والمشاركة</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="care">
+  <h2>العناية والاستخدام — لماذا العصر على البارد؟</h2>
+  <p class="sub">العصر على البارد ضغط هيدروليكي بطيء بدل الحرارة العالية، فيحتفظ العصير بنكهته الطبيعية وقيمته الغذائية أكثر. هكذا تصل عبوتك إليك، وهكذا تستمتع بها:</p>
+  <div class="steps">
+    <div class="step"><b>١</b>اختيار صباحي<br>فواكه وخضار الموسم تُغسل وتُجهّز طازجة</div>
+    <div class="step"><b>٢</b>ضغط بطيء<br>عصر هيدروليكي على البارد دون حرارة</div>
+    <div class="step"><b>٣</b>تعبئة وتوصيل اليوم<br>تُعبّأ وتُبرّد وتصلك في اليوم نفسه</div>
+    <div class="step"><b>٤</b>عندك في الثلاجة<br>تُحفظ مبرّدة وتُرجّ بلطف قبل الشرب</div>
+  </div>
+  <div class="grid2" style="margin-top:22px">
+    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=80" alt="طبق خضار وفواكه طازجة ملونة" style="width:100%;height:280px;object-fit:cover;border-radius:14px">
+    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1200&q=80" alt="سلطة خضار موسمية طازجة" style="width:100%;height:280px;object-fit:cover;border-radius:14px">
+  </div>
+  <p style="margin-top:16px;color:var(--muted);font-size:15px">نصيحة الشرب: أخرج العبوة من الثلاجة قبل الشرب بدقائق، رجّها بلطف لتتجانس المكونات الطبيعية، واشربها ببطء — فالعصير الطازج يُذاق ولا يُبتلع على عجل. الاشتراك الأسبوعي يصلك بأربع عبوات أسبوعياً بسعر مخفّض معلن عند الطلب، ويمكنك إيقافه أو تغيير نكهاته متى شئت.</p>
+</section>
+
+<section id="story">
+  <h2>قصتنا</h2>
+  <div class="grid2">
+    <figure class="story"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1200&q=80" alt="مائدة طعام صحي بالأفوكادو والخضار"></figure>
+    <div>
+      <h3>بدأت «نبتة» من سؤال بسيط</h3>
+      <p style="color:var(--muted)">لماذا يصعب أن تجد عصيراً طعمه كالفاكهة نفسها؟ بحثنا عن الإجابة في السوق الصباحي: فواكه وخضار تُقطف في موسمها، تُعصر ببطء على البارد في اليوم نفسه، وتصل إلى بابك قبل أن تفقد روحها. لا سكر مضاف، لا مواد حافظة، ولا وعود أكبر من العبوة.</p>
+      <p style="color:var(--muted);margin-top:12px">شعارنا دائرة كحلية فيها ساق وورقتان ونقطة ذهبية — قطرة العصير الأولى. وهو وعدنا المختصر: نبتة صاعدة كل صباح، وجودة تُختم على كل عبوة. صوتنا دافئ ومباشر، ودعوتنا واحدة منذ اليوم الأول: جرّب أول عبوة، وخلِّ ذوقك يحكم.</p>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <h2>تواصل وطلب</h2>
+  <p class="sub">احسب اشتراكك الأسبوعي، ثم املأ استمارة الطلب — وسنتواصل معك لتأكيد التفاصيل وموعد التوصيل.</p>
+  <div class="grid2">
+    <div class="calc">
+      <h3>حاسبة الاشتراك الأسبوعي</h3>
+      <label for="perWeek">عدد العبوات أسبوعياً</label>
+      <select id="perWeek" onchange="calcSub()">
+        <option value="4" selected>٤ عبوات — الاشتراك الأساسي</option>
+        <option value="7">٧ عبوات — عبوة كل يوم</option>
+        <option value="10">١٠ عبوات — للعائلة والمشاركة</option>
+      </select>
+      <label for="weeks">مدة الاشتراك (أسابيع)</label>
+      <input type="number" id="weeks" min="1" max="52" value="4" oninput="calcSub()">
+      <label for="offer2">تفعيل عرض الإطلاق (٢ + ١ بالكود NABTA1)</label>
+      <select id="offer2" onchange="calcSub()">
+        <option value="no" selected>لا — طلب عادي</option>
+        <option value="yes">نعم — عبوة مجانية مع كل عبوتين</option>
+      </select>
+      <div class="out" id="calcOut"></div>
+      <p style="font-size:13.5px;color:var(--muted);margin-top:10px">الحاسبة تعدّ العبوات فقط؛ يُؤكَّد السعر النهائي وخيارات التوصيل معك عند تأكيد الطلب.</p>
+    </div>
+    <div>
+      <form class="order" onsubmit="return submitOrder(event)">
+        <label for="nm">الاسم الكامل</label>
+        <input id="nm" required placeholder="مثال: سارة الحلبي">
+        <label for="ph">رقم الهاتف (مع رمز الدولة)</label>
+        <input id="ph" required dir="ltr" style="text-align:right" placeholder="+963 9xx xxx xxx" pattern="\+[0-9 ]{8,16}">
+        <label for="fl">النكهة المفضلة</label>
+        <select id="fl">
+          <option>الأخضر اليومي — تفاح وسبانخ وخيار</option>
+          <option>برتقال وجزر وزنجبيل</option>
+          <option>شمندر وتوت وتفاح</option>
+          <option>تشكيلة المواسم</option>
+        </select>
+        <label for="msg">ملاحظات التوصيل (اختياري)</label>
+        <textarea id="msg" rows="3" placeholder="الحي، الوقت المفضل للتوصيل…"></textarea>
+        <button type="submit">أرسل الطلب</button>
+        <div class="ok" id="orderOk"></div>
+      </form>
+      <div class="contact-box" style="margin-top:20px">
+        <b>تواصل مباشر</b><br>
+        البريد: <a href="mailto:hello@nabta-juice.com">hello@nabta-juice.com</a><br>
+        طلبات الاشتراكات: <a href="mailto:orders@nabta-juice.com">orders@nabta-juice.com</a><br>
+        نردّ على الرسائل في اليوم نفسه، والتوصيل داخل المدينة في يوم العصر نفسه.
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>نبتة</b> — عصير طبيعي مضغوط على البارد · من الأرض… إلى يومك<br>
+  © نبتة — جميع الحقوق محفوظة
+</footer>
+
+<script>
+function showFlavor(id, btn){
+  document.querySelectorAll('.flavor').forEach(function(p){p.classList.remove('on')});
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+}
+function calcSub(){
+  var per = parseInt(document.getElementById('perWeek').value,10);
+  var w = parseInt(document.getElementById('weeks').value,10);
+  if(isNaN(w)||w<1) w = 1; if(w>52) w = 52;
+  var paid = per * w;
+  var free = document.getElementById('offer2').value === 'yes' ? Math.floor(paid/2) : 0;
+  document.getElementById('calcOut').innerHTML =
+    'عبوات مدفوعة: <b>' + paid + '</b>' +
+    (free ? ' &nbsp;·&nbsp; عبوات مجانية بالعرض: <b>' + free + '</b>' : '') +
+    '<br>المجموع الذي يصلك: <b>' + (paid+free) + ' عبوة</b> على مدى ' + w + (w===1?' أسبوع':' أسابيع');
+}
+function submitOrder(e){
+  e.preventDefault();
+  var name = document.getElementById('nm').value.trim();
+  var fl = document.getElementById('fl').value;
+  var ok = document.getElementById('orderOk');
+  ok.style.display = 'block';
+  ok.innerHTML = 'شكراً ' + name + '! استلمنا طلبك لنكهة «' + fl + '» وسنتواصل معك قريباً لتأكيد موعد أول توصيل. خلِّ ذوقك يحكم.';
+  return false;
+}
+calcSub();
+</script>
+</body>
+</html>

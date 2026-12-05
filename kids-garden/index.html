@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حديقة الحروف والأرقام — لعبة تعليمية للأطفال</title>
+<meta name="description" content="لعبة تعليمية عربية للأطفال من 4 إلى 7 سنوات: الحروف بالنطق، العدّ بالأشكال الملوّنة، واختبار من عشرة أسئلة بالنجوم.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#FFF7D6 0%,#E6F7FF 55%,#EAFBF3 100%);color:#0B2447;min-height:100vh;line-height:1.8}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+.topnav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;flex-wrap:wrap;gap:10px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:#0B2447;text-decoration:none}
+.logo .mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#00B37E,#7C5CFF);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900}
+.topnav nav a{color:#0B2447;text-decoration:none;font-weight:700;margin-inline-start:18px;font-size:15.5px}
+.topnav nav a:hover{color:#00a06e}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center;padding:22px 0 10px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(32px,5.5vw,50px);line-height:1.35;margin-bottom:10px}
+.hero h1 .green{color:#00B37E}.hero h1 .gold{color:#C9A227}.hero h1 .violet{color:#7C5CFF}
+.hero p{font-size:18px;color:#3a5578;max-width:560px}
+.hero img{width:100%;height:340px;object-fit:cover;border-radius:26px;box-shadow:0 14px 34px rgba(11,36,71,.16)}
+.cta{display:inline-block;margin-top:18px;background:#00B37E;color:#fff;text-decoration:none;font-weight:800;font-size:19px;padding:13px 32px;border-radius:999px;box-shadow:0 6px 0 #007a55}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #007a55}
+.agechips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.agechips span{background:#fff;border:2px solid #0B2447;border-radius:999px;padding:5px 16px;font-weight:800;font-size:15px}
+section.block{margin-top:40px}
+h2.sec{font-size:27px;margin-bottom:14px;border-right:6px solid #C9A227;padding-right:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.cardbox{background:#fff;border-radius:20px;padding:20px;box-shadow:0 6px 20px rgba(11,36,71,.07)}
+.cardbox h3{font-size:19px;margin-bottom:6px}
+.cardbox p{color:#3a5578;font-size:15.5px}
+.cardbox .ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.cardbox .ic svg{width:26px;height:26px}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.photos figure{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(11,36,71,.08)}
+.photos img{width:100%;height:210px;object-fit:cover;display:block}
+.photos figcaption{padding:12px 16px;font-size:15px;color:#3a5578;font-weight:700}
+.parents{max-width:900px;margin:22px auto 0;background:#fff;border:3px dashed #C9A227;border-radius:20px;padding:16px 20px;font-size:16px;box-shadow:0 6px 20px rgba(11,36,71,.08)}
+.parents h3{font-size:20px;margin-bottom:6px}
+.scorebar{max-width:900px;margin:16px auto 0;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.pill{background:#fff;border:2px solid #0B2447;border-radius:999px;padding:8px 20px;font-size:19px;font-weight:800}
+.pill .star{color:#C9A227}
+.pill.stars{border-color:#C9A227;color:#8a6d12;background:#FFF8DC}
+nav.modes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px auto;max-width:900px}
+.mode-btn{border:none;cursor:pointer;font-family:inherit;font-size:21px;font-weight:800;padding:15px 28px;border-radius:999px;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.18);transition:transform .15s}
+.mode-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.mode-btn.letters{background:#00B37E}.mode-btn.numbers{background:#FF7A59}.mode-btn.quiz{background:#7C5CFF}
+.mode-btn.active{outline:5px solid #C9A227}
+main.game{max-width:960px;margin:0 auto;padding:6px 4px 10px}
+.panel{display:none;background:rgba(255,255,255,.8);border-radius:28px;padding:22px;box-shadow:0 10px 30px rgba(11,36,71,.08)}
+.panel.show{display:block}
+.panel h3{text-align:center;font-size:27px;margin-bottom:6px}
+.hint{text-align:center;font-size:17px;color:#3a5578;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.card{border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:22px;padding:16px 8px 12px;box-shadow:0 5px 0 #dbe7f5;transition:transform .15s;text-align:center}
+.card:hover{transform:scale(1.05) rotate(-1deg)}
+.card .letter{font-size:56px;font-weight:900;color:#0B2447;line-height:1.1;display:block}
+.card .shape{display:flex;justify-content:center;margin:8px 0 4px}
+.card .shape i{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:24px;font-weight:900}
+.card .word{font-size:19px;font-weight:700;color:#00a06e}
+.stage{text-align:center;padding:10px 0}
+.count-items{line-height:1.4;min-height:90px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:8px}
+.count-items i{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:22px;font-weight:900}
+.big-q{font-size:26px;font-weight:800;margin:10px 0 16px}
+.choices{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.choice{border:none;cursor:pointer;font-family:inherit;min-width:92px;padding:14px 10px;font-size:36px;font-weight:900;border-radius:22px;background:#fff;color:#0B2447;box-shadow:0 6px 0 #0B2447;transition:transform .15s}
+.choice:hover{transform:scale(1.07)}
+.choice.correct{background:#00B37E;color:#fff;box-shadow:0 6px 0 #007a55}
+.choice.wrong{background:#FFE1E1;box-shadow:0 6px 0 #c0392b;animation:shake .4s}
+.choice .shapebtn{display:flex;justify-content:center}
+.choice .shapebtn i{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:26px;font-weight:900}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.feedback{font-size:23px;font-weight:800;min-height:40px;margin-top:16px;text-align:center}
+.progress{height:18px;background:#e3ecf7;border-radius:999px;overflow:hidden;max-width:520px;margin:0 auto 14px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#00B37E,#C9A227);width:0;transition:width .4s}
+.finish{display:none;text-align:center;padding:20px}
+.finish .bigstar{font-size:74px;color:#C9A227;line-height:1.1}
+.finish h3{font-size:33px;margin:8px 0}
+.finish p{font-size:19px;color:#3a5578}
+.restart{margin-top:16px;border:none;cursor:pointer;font-family:inherit;background:#0B2447;color:#fff;font-size:21px;font-weight:800;padding:13px 34px;border-radius:999px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-20px;width:14px;height:20px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.contact{background:#0B2447;color:#dbe7f5;border-radius:24px;padding:28px;text-align:center;margin-top:44px}
+.contact h2{color:#fff;font-size:26px;margin-bottom:8px}
+.contact p{max-width:620px;margin:0 auto 16px}
+.contact a.btn{display:inline-block;background:#C9A227;color:#0B2447;font-weight:800;text-decoration:none;padding:12px 30px;border-radius:999px;font-size:17px}
+footer{text-align:center;color:#5a718c;font-size:14px;padding:26px 16px 34px;line-height:1.9}
+footer b{color:#0B2447}
+@media(max-width:560px){.card .letter{font-size:44px}.choice{min-width:74px;font-size:30px}.hero img{height:250px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topnav">
+    <a class="logo" href="#"><span class="mark">ح</span> حديقة الحروف والأرقام</a>
+    <nav>
+      <a href="#learn">ماذا يتعلّم طفلك</a>
+      <a href="#features">المزايا</a>
+      <a href="#play">العب الآن</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+
+  <div class="hero">
+    <div>
+      <h1>حديقة <span class="green">الحروف</span> و<span class="gold">الأرقام</span><br>حيث يبدأ التعلّم <span class="violet">باللعب</span></h1>
+      <p>لعبة تعليمية عربية تفاعلية يتعرّف فيها الطفل على الحروف العربية بنطقها الحقيقي، ويتدرّب على العدّ بالأشكال الملوّنة، ويختبر نفسه في عشرة أسئلة متدرّجة يجمع فيها النجوم.</p>
+      <div class="agechips"><span>لأطفال 4 – 7 سنوات</span><span>تعمل داخل المتصفح</span><span>بالعربية بالكامل</span></div>
+      <a class="cta" href="#play">العب الآن</a>
+    </div>
+    <img src="https://images.pexels.com/photos/8617994/pexels-photo-8617994.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="أطفال يتعلّمون باللعب داخل صفّ مدرسي">
+  </div>
+
+  <section class="block" id="learn">
+    <h2 class="sec">ماذا يتعلّم طفلك؟</h2>
+    <div class="cards">
+      <div class="cardbox">
+        <div class="ic" style="background:#EAFBF3"><svg viewBox="0 0 24 24" fill="none" stroke="#00B37E" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
+        <h3>الحروف العربية وكلماتها</h3>
+        <p>بطاقات كبيرة لكل حرف مع كلمة تبدأ به، والضغط على البطاقة ينطق الحرف والكلمة بصوت عالٍ حتى يربط الطفل بين الشكل والصوت والكلمة.</p>
+      </div>
+      <div class="cardbox">
+        <div class="ic" style="background:#FFF1E8"><svg viewBox="0 0 24 24" fill="none" stroke="#FF7A59" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>العدّ من 1 إلى 10</h3>
+        <p>جولات عدّ متجددة: تظهر أشكال ملوّنة بعدد مختلف في كل مرة، ويعدّها الطفل بصوت عالٍ ثم يختار العدد الصحيح من بين ثلاثة خيارات.</p>
+      </div>
+      <div class="cardbox">
+        <div class="ic" style="background:#F0EBFF"><svg viewBox="0 0 24 24" fill="#7C5CFF"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div>
+        <h3>اختبار النجوم</h3>
+        <p>عشرة أسئلة متدرّجة من الحروف الأولى إلى العدّ. كل إجابة صحيحة تمنح نجمة وعشر نقاط، والخطأ يعني محاولة جديدة بتشجيع لطيف — لا توجد إجابة «فاشلة».</p>
+      </div>
+      <div class="cardbox">
+        <div class="ic" style="background:#FFF8DC"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>بيئة آمنة وهادئة</h3>
+        <p>اللعبة مصممة لتكون مساحة آمنة للطفل: تعمل بالكامل داخل المتصفح، دون حسابات ودون جمع أي بيانات، وبواجهة خالية من الإعلانات والمشتتات.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2 class="sec">التعلّم باللعب في صور</h2>
+    <div class="photos">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1200&q=80" alt="طفل يتعلّم عبر الحاسوب بسماعات">
+        <figcaption>جلسات قصيرة مركّزة: 10–15 دقيقة في اليوم تكفي</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.pexels.com/photos/8613118/pexels-photo-8613118.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="أطفال يشاركون في نشاط تعليمي داخل الصف">
+        <figcaption>أنشطة تفاعلية تشجّع المشاركة والفضول</figcaption>
+      </figure>
+      <figure>
+        <img src="https://images.pexels.com/photos/8466703/pexels-photo-8466703.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="أطفال يستخدمون الألوان والأدوات المدرسية في التعلّم">
+        <figcaption>الألوان والأشكال جزء أساسي من تجربة اللعبة</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <h2 class="sec">مزايا اللعبة</h2>
+    <div class="cards">
+      <div class="cardbox"><h3>نطق فعلي للحروف</h3><p>عند توفّر النطق في المتصفح، تنطق اللعبة الحرف والكلمة بالعربية، مع نغمات تشجيعية مرحة عند كل إجابة صحيحة.</p></div>
+      <div class="cardbox"><h3>أزرار وبطاقات كبيرة</h3><p>عناصر لمس كبيرة وواضحة تناسب أصابع الأطفال الصغار، ونصوص بخط كبير مريح للعين في بداية القراءة.</p></div>
+      <div class="cardbox"><h3>تشجيع دائم</h3><p>قصاصات ملوّنة تتساقط عند النجاح، ونجوم ونقاط تتراكم عبر الجلسة، ورسائل لطيفة عند الخطأ بدل أي عقاب أو خسارة.</p></div>
+      <div class="cardbox"><h3>دون تسجيل ودون إعلانات</h3><p>لا حسابات ولا نماذج ولا إعلانات: يفتح الطفل اللعبة ويلعب مباشرة، ولا تُحفظ أي بيانات شخصية عنه.</p></div>
+    </div>
+    <div class="parents">
+      <h3>دليل الأهل والمعلّمين</h3>
+      <p>اجلسوا بجانب طفلكم في الجلسات الأولى، واتركوه يضغط بنفسه على البطاقات الكبيرة. فعّلوا صوت الجهاز لأن اللعبة تنطق الحرف عند الضغط عليه وتصدر نغمات تشجيعية. جلسة قصيرة من 10–15 دقيقة تكفي، وكرّروا الكلمة مع الطفل بصوت عالٍ بعد كل بطاقة.</p>
+    </div>
+  </section>
+
+  <section class="block" id="play">
+    <h2 class="sec">العب الآن — التجربة الحية</h2>
+    <div class="scorebar">
+      <span class="pill stars"><span class="star">★</span> النجوم: <span id="stars">0</span></span>
+      <span class="pill">النقاط: <span id="points">0</span></span>
+      <span class="pill">سؤال الاختبار: <span id="qnum">0</span>/10</span>
+    </div>
+    <nav class="modes">
+      <button class="mode-btn letters active" onclick="showPanel('letters',this)">تعلّم الحروف</button>
+      <button class="mode-btn numbers" onclick="showPanel('numbers',this)">تعلّم الأرقام</button>
+      <button class="mode-btn quiz" onclick="showPanel('quiz',this);startQuiz()">لعبة الاختبار</button>
+    </nav>
+    <main class="game">
+      <section class="panel show" id="panel-letters">
+        <h3>اضغط على الحرف واسمع صوته!</h3>
+        <p class="hint">كل بطاقة فيها حرف كبير وكلمة تبدأ به وشكل ملوّن. الضغط ينطق الحرف والكلمة ويعزف نغمة مرحة.</p>
+        <div class="grid" id="lettersGrid"></div>
+      </section>
+      <section class="panel" id="panel-numbers">
+        <h3>عدّ معنا!</h3>
+        <p class="hint">انظر إلى الأشكال الملوّنة الظاهرة، عدّها بصوت عالٍ، ثم اضغط على العدد الصحيح.</p>
+        <div class="stage">
+          <div class="count-items" id="countItems"></div>
+          <div class="big-q">كم عدد الأشكال؟</div>
+          <div class="choices" id="numChoices"></div>
+          <div class="feedback" id="numFeedback"></div>
+        </div>
+      </section>
+      <section class="panel" id="panel-quiz">
+        <h3>لعبة الاختبار</h3>
+        <p class="hint">عشرة أسئلة متدرّجة: من الحروف الأولى إلى العدّ. كل إجابة صحيحة تمنح نجمة و10 نقاط.</p>
+        <div class="progress"><i id="quizBar"></i></div>
+        <div class="stage" id="quizStage">
+          <div class="big-q" id="quizQ"></div>
+          <div class="count-items" id="quizItems" style="min-height:0"></div>
+          <div class="choices" id="quizChoices"></div>
+          <div class="feedback" id="quizFeedback"></div>
+        </div>
+        <div class="finish" id="quizFinish">
+          <div class="bigstar">★</div>
+          <h3>أحسنت يا بطل!</h3>
+          <p id="finishText"></p>
+          <button class="restart" onclick="startQuiz()">العب من جديد</button>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>أسئلة عن اللعبة؟</h2>
+    <p>يسعدنا سماع ملاحظات الأهل والمعلّمين حول تجربة أطفالهم مع «حديقة الحروف والأرقام» واقتراحاتهم لتطوير محتواها التعليمي.</p>
+    <a class="btn" href="mailto:hello@hadiqat-alhuroof.app">hello@hadiqat-alhuroof.app</a>
+  </section>
+</div>
+<footer>
+  <b>حديقة الحروف والأرقام</b> — لعبة تعليمية تعمل بالكامل داخل المتصفح دون خادم ودون جمع أي بيانات.<br>
+  © حديقة الحروف والأرقام — جميع الحقوق محفوظة
+</footer>
+<div class="confetti" id="confetti"></div>
+<script>
+// ===== Data =====
+var PALETTE=['#00B37E','#FF7A59','#7C5CFF','#C9A227','#0B82C4','#E75480','#0B2447','#00A06E'];
+var SHAPES=['●','▲','■','◆','★','⬣','⬟','⬢'];
+var LETTERS=[
+ {l:'أ',w:'أسد'},{l:'ب',w:'بطة'},{l:'ت',w:'تفاح'},{l:'ث',w:'ثعلب'},
+ {l:'ج',w:'جمل'},{l:'ح',w:'حصان'},{l:'خ',w:'خروف'},{l:'د',w:'دجاجة'},
+ {l:'ر',w:'أرنب'},{l:'س',w:'سمكة'},{l:'ش',w:'شمس'},{l:'ص',w:'صقر'},
+ {l:'ط',w:'طائرة'},{l:'ع',w:'عنب'},{l:'ف',w:'فراشة'},{l:'ق',w:'قمر'},
+ {l:'ك',w:'كتاب'},{l:'ل',w:'ليمون'},{l:'م',w:'موز'},{l:'ن',w:'نجمة'},
+ {l:'هـ',w:'هدهد'},{l:'و',w:'وردة'},{l:'ي',w:'يد'}
+];
+var state={stars:0,points:0};
+
+// ===== Audio (WebAudio, no files) =====
+var actx=null;
+function tone(freq,dur,type,delay,vol){
+  try{
+    if(!actx) actx=new (window.AudioContext||window.webkitAudioContext)();
+    var t=actx.currentTime+(delay||0);
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||0.18,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+    o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+dur);
+  }catch(e){}
+}
+function happyTone(){[523,659,784,1047].forEach(function(f,i){tone(f,0.28,'triangle',i*0.11,0.2);});}
+function gentleTone(){tone(392,0.25,'sine',0,0.15);tone(330,0.3,'sine',0.16,0.15);}
+function popTone(){tone(660,0.12,'square',0,0.08);tone(880,0.16,'triangle',0.08,0.14);}
+
+function speak(text){
+  try{
+    if('speechSynthesis' in window){
+      speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text); u.lang='ar-SA'; u.rate=0.85; u.pitch=1.15;
+      speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+function updateScore(){
+  document.getElementById('stars').textContent=state.stars;
+  document.getElementById('points').textContent=state.points;
+}
+function celebrate(n){
+  var box=document.getElementById('confetti'); var colors=['#00B37E','#C9A227','#FF7A59','#7C5CFF','#0B2447','#FFD93D'];
+  for(var i=0;i<(n||36);i++){
+    var p=document.createElement('i'); p.style.background=colors[i%colors.length];
+    p.style.right=(Math.random()*100)+'%'; p.style.animationDuration=(1.4+Math.random()*1.4)+'s';
+    p.style.animationDelay=(Math.random()*0.3)+'s'; box.appendChild(p);
+    (function(el){setTimeout(function(){el.remove();},3400);})(p);
+  }
+}
+function shapeHTML(idx,big){
+  var s=SHAPES[idx%SHAPES.length], c=PALETTE[idx%PALETTE.length];
+  var r=(SHAPES[idx%SHAPES.length]==='●'||SHAPES[idx%SHAPES.length]==='★'||SHAPES[idx%SHAPES.length]==='⬣')?'50%':'14px';
+  return '<i style="background:'+c+';border-radius:'+r+'">'+s+'</i>';
+}
+function renderShapes(el,idx,n){
+  el.innerHTML='';
+  for(var i=0;i<n;i++){ var d=document.createElement('span'); d.innerHTML=shapeHTML(idx); el.appendChild(d.firstChild); }
+}
+
+// ===== Panels =====
+function showPanel(name,btn){
+  ['letters','numbers','quiz'].forEach(function(p){document.getElementById('panel-'+p).classList.toggle('show',p===name);});
+  document.querySelectorAll('.mode-btn').forEach(function(b){b.classList.remove('active');});
+  if(btn) btn.classList.add('active');
+  if(name==='numbers') newCountRound();
+}
+
+// ===== Letters mode =====
+var grid=document.getElementById('lettersGrid');
+LETTERS.forEach(function(item,idx){
+  var b=document.createElement('button'); b.className='card';
+  b.innerHTML='<span class="letter">'+item.l+'</span><span class="shape">'+shapeHTML(idx)+'</span><span class="word">'+item.w+'</span>';
+  b.setAttribute('aria-label','حرف '+item.l+' — '+item.w);
+  b.onclick=function(){ popTone(); speak('حرف '+item.l+' — '+item.w); b.style.background='#FFF3C4'; setTimeout(function(){b.style.background='#fff';},600); };
+  grid.appendChild(b);
+});
+
+// ===== Numbers mode =====
+var numAnswer=0, numSet=0;
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function newCountRound(){
+  numSet=Math.floor(Math.random()*SHAPES.length);
+  numAnswer=1+Math.floor(Math.random()*10);
+  renderShapes(document.getElementById('countItems'),numSet,numAnswer);
+  document.getElementById('numFeedback').textContent='';
+  var opts=new Set([numAnswer]);
+  while(opts.size<3){ var v=1+Math.floor(Math.random()*10); opts.add(v); }
+  var box=document.getElementById('numChoices'); box.innerHTML='';
+  shuffle(Array.from(opts)).forEach(function(v){
+    var b=document.createElement('button'); b.className='choice'; b.textContent=v;
+    b.onclick=function(){
+      if(v===numAnswer){ b.classList.add('correct'); state.points+=5; updateScore(); happyTone(); speak('أحسنت! العدد '+v);
+        document.getElementById('numFeedback').textContent='رائع! العدد الصحيح هو '+v;
+        setTimeout(newCountRound,1800);
+      } else { b.classList.add('wrong'); gentleTone();
+        document.getElementById('numFeedback').textContent='محاولة جميلة! عدّ مرة أخرى ببطء';
+        setTimeout(function(){b.classList.remove('wrong');},450);
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+// ===== Quiz mode: 10 graded questions =====
+var quizIdx=0, quizQuestions=[];
+function buildQuiz(){
+  var qs=[];
+  var letterPool=shuffle(LETTERS.slice());
+  for(var i=0;i<5;i++){
+    var target=letterPool[i];
+    var others=shuffle(LETTERS.filter(function(x){return x.l!==target.l;})).slice(0,3);
+    qs.push({type:'letter',target:target,options:shuffle([target].concat(others)),
+      q:'أين حرف «'+target.l+'»؟ '+(target.l==='ب'?'مثال: حرف الباء في «بطة»':'')});
+  }
+  for(var j=0;j<3;j++){
+    var t2=letterPool[5+j];
+    var o2=shuffle(LETTERS.filter(function(x){return x.l!==t2.l;})).slice(0,3);
+    qs.push({type:'word',target:t2,options:shuffle([t2].concat(o2)),q:'أي شكل ملوّن يرافق كلمة تبدأ بحرف «'+t2.l+'»؟'});
+  }
+  for(var k=0;k<2;k++){
+    var setIdx=Math.floor(Math.random()*SHAPES.length);
+    var ans=2+Math.floor(Math.random()*8);
+    var opts=new Set([ans]); while(opts.size<4){opts.add(1+Math.floor(Math.random()*10));}
+    qs.push({type:'count',target:{n:ans,s:setIdx},options:shuffle(Array.from(opts)),q:'كم عدد الأشكال الملوّنة؟ عدّها جيداً'});
+  }
+  return qs;
+}
+function startQuiz(){
+  quizQuestions=buildQuiz(); quizIdx=0;
+  document.getElementById('quizFinish').style.display='none';
+  document.getElementById('quizStage').style.display='block';
+  renderQuiz();
+}
+function renderQuiz(){
+  document.getElementById('qnum').textContent=Math.min(quizIdx+1,10);
+  document.getElementById('quizBar').style.width=(quizIdx*10)+'%';
+  var q=quizQuestions[quizIdx]; if(!q) return;
+  document.getElementById('quizQ').textContent=q.q;
+  document.getElementById('quizFeedback').textContent='';
+  var itemsEl=document.getElementById('quizItems'); itemsEl.innerHTML='';
+  if(q.type==='count') renderShapes(itemsEl,q.target.s,q.target.n);
+  var box=document.getElementById('quizChoices'); box.innerHTML='';
+  q.options.forEach(function(opt,oi){
+    var b=document.createElement('button'); b.className='choice';
+    if(q.type==='letter'){ b.textContent=opt.l; }
+    else if(q.type==='word'){ var li=LETTERS.indexOf(opt); b.innerHTML='<span class="shapebtn">'+shapeHTML(li)+'</span>'; }
+    else { b.textContent=opt; }
+    b.onclick=function(){ answerQuiz(b,q,opt); };
+    box.appendChild(b);
+  });
+}
+function answerQuiz(btn,q,opt){
+  var correct = (q.type==='count') ? (opt===q.target.n) : (opt.l===q.target.l);
+  if(correct){
+    btn.classList.add('correct'); state.stars++; state.points+=10; updateScore();
+    happyTone(); celebrate(30);
+    speak(q.type==='count' ? 'أحسنت! العدد '+q.target.n : 'أحسنت! هذا حرف '+q.target.l);
+    document.getElementById('quizFeedback').textContent='إجابة صحيحة! حصلت على نجمة';
+    quizIdx++;
+    if(quizIdx>=10){ setTimeout(finishQuiz,1300); }
+    else setTimeout(renderQuiz,1300);
+  } else {
+    btn.classList.add('wrong'); gentleTone();
+    document.getElementById('quizFeedback').textContent='لا بأس يا صديقي، جرّب مرة أخرى — أنت قريب!';
+    setTimeout(function(){btn.classList.remove('wrong');},450);
+  }
+}
+function finishQuiz(){
+  document.getElementById('quizBar').style.width='100%';
+  document.getElementById('quizStage').style.display='none';
+  var f=document.getElementById('quizFinish'); f.style.display='block';
+  document.getElementById('finishText').innerHTML='أنهيت الأسئلة العشرة كلها!<br>نجومك الآن: <b>'+state.stars+'</b> &nbsp;·&nbsp; نقاطك: <b>'+state.points+'</b><br>تدرّب كل يوم قليلاً وستحفظ الحروف والأرقام كلها.';
+  happyTone(); celebrate(70); speak('أحسنت يا بطل! أنهيت اللعبة');
+}
+updateScore();
+</script>
+</body>
+</html>

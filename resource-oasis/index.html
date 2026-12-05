@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>واحة الموارد — لعبة إدارة موارد في قلب الصحراء | استوديو رمال للألعاب</title>
+<meta name="description" content="واحة الموارد: لعبة إدارة موارد — قُد مستوطنة صحراوية عبر 15 يوماً ووازِن بين الماء والطعام والذهب والسكان والسعادة. العب الآن في متصفحك.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B2447;--green:#00B37E;--green-d:#00875f;--gold:#C9A227;--sand:#f6ead2;--ink:#243447;--muted:#66788a;--danger:#c0392b;--line:#e3d9c2}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#fdf6e3,#f6ead2 55%,#efe0bd);color:var(--ink);line-height:1.6;min-height:100vh}
+.wrap{max-width:1020px;margin:0 auto;padding:0 16px 40px}
+header{text-align:center;padding:26px 10px 8px}
+.scene{font-size:44px;letter-spacing:6px}
+.sun{display:inline-block;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,#ffe27a,#f5b921);vertical-align:middle;box-shadow:0 0 26px rgba(245,185,33,.65)}
+h1{color:var(--navy);font-size:32px;margin-top:6px}
+h1 span{color:var(--green-d)}
+header p{color:#5a4a22;max-width:680px;margin:6px auto 0}
+.daybar{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.pill{background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 18px;font-weight:bold;color:var(--navy)}
+.pill b{color:var(--green-d)}
+.pill.warn{border-color:var(--danger);color:var(--danger)}
+.howto{background:#fff;border:1px solid var(--line);border-right:6px solid var(--gold);border-radius:14px;padding:16px 20px;font-size:15px}
+.howto b{color:var(--navy)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.res-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 15px}
+.res-card .top{display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:var(--navy)}
+.res-card .val{font-size:22px}
+.bar{height:10px;background:#eee3c8;border-radius:99px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.low{color:var(--danger)!important}
+h2.sec{color:var(--navy);margin:24px 0 6px;font-size:20px}
+.sub{color:var(--muted);font-size:14px}
+.actions{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.act{background:#fff;border:2px solid var(--line);border-radius:14px;padding:15px;text-align:right;font-family:inherit;cursor:pointer;transition:.15s;width:100%}
+.act:hover:not(:disabled){border-color:var(--green);transform:translateY(-2px)}
+.act:disabled{opacity:.5;cursor:not-allowed}
+.act.picked{border-color:var(--navy);background:#eef4fb}
+.act .t{font-size:17px;font-weight:bold;color:var(--navy)}
+.act .d{font-size:13.5px;color:var(--muted);margin-top:3px}
+.act .cost{font-size:13.5px;margin-top:7px;color:#8a6d1a}
+.act .gain{font-size:13.5px;color:var(--green-d)}
+.endday{display:block;margin:20px auto 0;background:var(--green);color:#fff;border:none;border-radius:14px;padding:14px 42px;font-family:inherit;font-size:18px;font-weight:bold;cursor:pointer}
+.endday:hover:not(:disabled){background:var(--green-d)}
+.endday:disabled{background:#a9c6bb;cursor:not-allowed}
+.log{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:12px;max-height:340px;overflow-y:auto}
+.log .entry{border-bottom:1px dashed var(--line);padding:9px 0;font-size:14.5px}
+.log .entry:last-child{border-bottom:none}
+.log .dh{font-weight:bold;color:var(--navy)}
+.log .ev{color:#8a6d1a}
+.log .bad{color:var(--danger)}
+.log .good{color:var(--green-d)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(11,36,71,.72);align-items:center;justify-content:center;z-index:60;padding:16px}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:20px;padding:32px;max-width:480px;width:100%;text-align:center}
+.modal .big{font-size:46px}
+.modal h2{color:var(--navy);margin:8px 0}
+.modal .score{font-size:30px;font-weight:bold;color:var(--green-d)}
+.modal p{color:var(--muted)}
+.again{background:var(--navy);color:#fff;border:none;border-radius:12px;padding:13px 34px;font-family:inherit;font-size:16px;font-weight:bold;cursor:pointer;margin-top:16px}
+footer{background:var(--navy);color:#dbe6f2;text-align:center;padding:18px 14px;font-size:14px}
+footer b{color:var(--gold)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--navy);color:#fff;padding:11px 22px;border-radius:12px;transition:.3s;z-index:70;font-size:15px}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+
+.site-head{position:sticky;top:0;z-index:50;background:#0B2447;color:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.site-head .in{max-width:1020px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:13px 16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:#fff;display:flex;gap:9px;align-items:center}
+.logo .sun{width:34px;height:34px;box-shadow:0 0 16px rgba(245,185,33,.6)}
+.site-head nav{display:flex;gap:15px;flex-wrap:wrap;margin-inline-start:auto}
+.site-head nav a{color:#dbe6f2;text-decoration:none;font-size:14.5px;font-weight:700}
+.hero-img{width:100%;height:340px;object-fit:cover;display:block;border-radius:0 0 18px 18px}
+.blk{max-width:1020px;margin:0 auto;padding:26px 16px 4px}
+.blk h2{color:#0B2447;font-size:24px;margin-bottom:8px}
+.blk p{color:#5a4a22;max-width:840px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.feat{background:#fff;border:1px solid #e3d9c2;border-radius:14px;padding:15px 17px}
+.feat h3{color:#0B2447;font-size:16px;margin-bottom:4px}
+.feat p{color:#66788a;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.gal figure{background:#fff;border:1px solid #e3d9c2;border-radius:14px;overflow:hidden}
+.gal img{width:100%;height:190px;object-fit:cover;display:block}
+.gal figcaption{padding:10px 14px;color:#66788a;font-size:13.5px}
+.contact-box{background:#fff;border:1px solid #e3d9c2;border-radius:14px;padding:18px 20px;margin-top:12px}
+footer.site-footer{background:#0B2447;color:#dbe6f2;text-align:center;padding:18px 14px;font-size:14px;margin-top:34px}
+footer.site-footer b{color:#C9A227}
+</style>
+</head>
+<body>
+<div class="site-head"><div class="in">
+<div class="logo"><span class="sun"></span>واحة الموارد</div>
+<nav><a href="#home">الرئيسية</a><a href="#story">قصة اللعبة</a><a href="#how">أسلوب اللعب</a><a href="#features">المزايا</a><a href="#play">العب الآن</a><a href="#contact">تواصل</a></nav>
+</div></div>
+<img class="hero-img" id="home" src="https://images.pexels.com/photos/11387356/pexels-photo-11387356.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="واحة نخيل خضراء وسط الصحراء">
+
+<div class="blk" id="story"><h2>قصة اللعبة</h2>
+<p>في قلب صحراء شاسعة، تقوم واحة صغيرة حول عين ماء قديمة. اثنا عشر ساكناً يحلمون بتحويلها إلى مستوطنة مزدهرة تجذب القوافل والعائلات — وأنت قائدهم. أمامك خمسة عشر يوماً: احفر الآبار، ازرع، تاجر مع القوافل، وابنِ المساكن… لكن راقب الماء والطعام دائماً، ففي الصحراء قد ينهي مورد واحد منهار كل شيء.</p></div>
+
+<div class="blk" id="how"><h2>أسلوب اللعب</h2>
+<p>كل يوم تختار إجراءين من ستة إجراءات (حفر بئر، زراعة، تجارة، بناء، احتفال، استكشاف)، لكل منها كلفة ومردود على مواردك الخمسة: الماء والطعام والذهب والسكان والسعادة. عند إنهاء اليوم يستهلك السكان الماء والطعام، وقد يقع حدث عشوائي — مطر غزير أو قافلة تجار أو عاصفة رملية أو موجة حر. تفوز إذا بلغت اليوم الخامس عشر بسكان لا يقلّون عن 25 دون أن ينفد الماء أو الطعام.</p></div>
+
+<div class="blk" id="features"><h2>المزايا</h2>
+<div class="feats">
+<div class="feat"><h3>15 يوماً من القرارات</h3><p>حملة كاملة بإيقاع سريع: يومان من التخطيط في كل جولة بين الإنتاج والاستهلاك والمخاطرة.</p></div>
+<div class="feat"><h3>5 موارد مترابطة</h3><p>الماء يروي الزراعة، والطعام يتحول إلى ذهب بالتجارة، والذهب يبني المساكن، والسعادة تجذب السكان.</p></div>
+<div class="feat"><h3>أحداث عشوائية</h3><p>تسعة أحداث محتملة كل يوم — من المطر والقوافل إلى العواصف والجراد — تجعل كل محاولة مختلفة.</p></div>
+<div class="feat"><h3>فوز وخسارة ودرجات</h3><p>نقاط بقاء يومية ومكافأة فوز وتقدير نهائي لأدائك كقائد، من «نجاة بصعوبة» إلى «قائد أسطوري».</p></div>
+<div class="feat"><h3>تلعب في المتصفح</h3><p>لا تثبيت ولا حسابات: افتح الصفحة والعب مباشرة، وأعد المحاولة متى شئت.</p></div>
+<div class="feat"><h3>واجهة عربية كاملة</h3><p>تجربة عربية من اليمين لليسار مع سجل مفصّل يوثّق كل إجراء وحدث في واحتك.</p></div>
+</div>
+<div class="gal">
+<figure><img src="https://images.pexels.com/photos/11387356/pexels-photo-11387356.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="واحة نخيل حول الماء في الصحراء"><figcaption>الواحة: نخيل وماء في قلب الرمال — قلب مستوطنتك النابض.</figcaption></figure>
+<figure><img src="https://images.pexels.com/photos/13448286/pexels-photo-13448286.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="كثبان رملية ممتدة في الصحراء"><figcaption>الصحراء المحيطة: مورد الاستكشاف ومسرح القوافل والعواصف.</figcaption></figure>
+<figure><img src="https://images.pexels.com/photos/2100387/pexels-photo-2100387.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="غروب الشمس فوق كثبان الصحراء"><figcaption>غروب اليوم الأخير: هل ستصمد واحتك حتى نهاية الأيام الخمسة عشر؟</figcaption></figure>
+</div></div>
+
+<div class="wrap" id="play">
+<header>
+  <div class="scene"><span class="sun"></span></div>
+  <h1>العب الآن — واحة <span>الموارد</span></h1>
+  <p>قُد مستوطنتك عبر <b>15 يوماً</b>. وازِن بين الماء والطعام والذهب والسكان والسعادة — فانهيار أي مورد قد ينهي الواحة.</p>
+</header>
+
+<div class="daybar">
+  <div class="pill">اليوم: <b id="dayNum">1</b> / 15</div>
+  <div class="pill">النقاط: <b id="scoreNum">0</b></div>
+  <div class="pill">الإجراءات المتبقية اليوم: <b id="actsLeft">2</b></div>
+  <div class="pill" id="goalPill">الهدف: الوصول لليوم 15 بسكان ≥ <b>25</b></div>
+</div>
+
+<div class="howto">
+  <b>كيف تلعب؟</b>
+  كل يوم اختر <b>إجراءين</b> من البطاقات بالأسفل (لكل إجراء كلفة ومردود)، ثم اضغط «إنهاء اليوم».
+  في نهاية كل يوم يستهلك السكان الماء والطعام، وقد يقع <b>حدث عشوائي</b> (مطر، عاصفة، قافلة تجار...).
+  <b>تفوز</b> إذا بلغت اليوم 15 دون أن يصل الماء أو الطعام إلى الصفر وبسكان لا يقلّون عن 25.
+  <b>تخسر</b> فوراً إذا نفد الماء أو الطعام، أو هاجر السكان جميعاً من شدة العطش والجوع وانعدام السعادة.
+</div>
+
+<div class="res" id="res"></div>
+
+<h2 class="sec">إجراءات اليوم</h2>
+<p class="sub">اختر إجراءين بالضبط، ثم أنهِ اليوم. الأزرار المعطّلة لا تملك كلفة دفعها حالياً.</p>
+<div class="actions" id="actions"></div>
+<button class="endday" id="endBtn" disabled>إنهاء اليوم</button>
+
+<h2 class="sec">سجل الواحة</h2>
+<div class="log" id="log"></div>
+</div>
+
+<div class="blk" id="contact"><h2>تواصل معنا</h2>
+<div class="contact-box">
+<p style="color:#66788a">استوديو رمال للألعاب — مطوّر لعبة «واحة الموارد». للاستفسارات والملاحظات حول اللعبة:</p>
+<p style="margin-top:8px"><b>البريد الإلكتروني:</b> <a href="mailto:hello@waha-games.com">hello@waha-games.com</a></p>
+<p><b>دعم اللاعبين:</b> <a href="mailto:support@waha-games.com">support@waha-games.com</a></p>
+</div></div>
+
+<footer class="site-footer">
+  <p>© واحة الموارد — استوديو رمال للألعاب. جميع الحقوق محفوظة.</p>
+  <p style="margin-top:5px;opacity:.8">لعبة إدارة موارد تعمل بالكامل داخل متصفحك.</p>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="big" id="ovIcon"></div>
+    <h2 id="ovTitle"></h2>
+    <p id="ovText"></p>
+    <div class="score" id="ovScore"></div>
+    <p id="ovGrade" style="font-weight:bold;color:#8a6d1a"></p>
+    <button class="again" onclick="resetGame()">العب مجدداً</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+// الموازنة: البداية ماء 40، طعام 35، ذهب 30، سكان 12، سعادة 60.
+// الاستهلاك اليومي: ماء = سكان×0.6 (تقريباً)، طعام = سكان×0.5. النمو السكاني عند وفرة وسعادة عالية.
+var ACTIONS=[
+ {id:'well',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M14 4l6 6M12 6l6 6-8.5 8.5a2.1 2.1 0 0 1-3-3L12 6zM5 11L3 9l2.5-2.5L8 9l-2 2.5"/></svg>',name:'حفر بئر',desc:'بئر جديد يرفع مخزون الماء بشكل كبير، لكن الحفر مكلف ذهباً.',cost:{gold:12},gain:{water:26},costTxt:'الكلفة: 12 ذهب',gainTxt:'المردود: +26 ماء'},
+ {id:'farm',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d48806" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 22V8M12 8C12 5 10 3 7 3c0 3 2 5 5 5zM12 8c0-3 2-5 5-5 0 3-2 5-5 5zM12 15c0-3-2-5-5-5 0 3 2 5 5 5zM12 15c0-3 2-5 5-5 0 3-2 5-5 5z"/></svg>',name:'زراعة',desc:'ازرع محاصيل حول الواحة. تحتاج ماء للري وتدرّ طعاماً وفيراً.',cost:{water:8},gain:{food:24},costTxt:'الكلفة: 8 ماء',gainTxt:'المردود: +24 طعام'},
+ {id:'trade',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>',name:'تجارة',desc:'بِع فائض الطعام لقوافل مارّة واشترِ ذهباً يعينك على البناء والحفر.',cost:{food:10},gain:{gold:18},costTxt:'الكلفة: 10 طعام',gainTxt:'المردود: +18 ذهب'},
+ {id:'build',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></svg>',name:'بناء',desc:'ابنِ مساكن وخياماً جديدة تجذب عائلات للاستقرار وترفع السعادة.',cost:{gold:10},gain:{pop:4,happy:6},costTxt:'الكلفة: 10 ذهب',gainTxt:'المردود: +4 سكان، +6 سعادة'},
+ {id:'feast',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>',name:'احتفال',desc:'أقم وليمة ومهرجاناً صغيراً يرفع معنويات السكان وسعادتهم.',cost:{food:8,gold:4},gain:{happy:18},costTxt:'الكلفة: 8 طعام + 4 ذهب',gainTxt:'المردود: +18 سعادة'},
+ {id:'explore',icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',name:'استكشاف',desc:'أرسل مستكشفين للصحراء: قد يجدون بئراً مهجوراً أو كنزاً... أو لا شيء. مخاطرة محسوبة!',cost:{water:5},gain:{},special:true,costTxt:'الكلفة: 5 ماء',gainTxt:'المردود: عشوائي — ذهب أو ماء أو طعام'}
+];
+var EVENTS=[
+ {w:14,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e86de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M7 15a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 7a4 4 0 0 1-1 7.9M8 18l-1 2M12 18l-1 2M16 18l-1 2"/></svg>',name:'مطر غزير',good:true,txt:'هطل مطر نادر فامتلأت الأحواض.',apply:function(s){s.water+=18;return '+18 ماء';}},
+ {w:12,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></svg>',name:'قافلة تجار',good:true,txt:'مرّت قافلة تجار سخية واشترت من فائضكم.',apply:function(s){s.gold+=12;return '+12 ذهب';}},
+ {w:10,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15c1.7.8 2.5 2.3 2.5 5"/></svg>',name:'عائلات وافدة',good:true,txt:'سمعت عائلات بكرم الواحة فجاءت للاستقرار.',apply:function(s){s.pop+=3;return '+3 سكان';}},
+ {w:8,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/></svg>',name:'ليلة صافية',good:true,txt:'ليلة هادئة تحت النجوم رفعت معنويات الجميع.',apply:function(s){s.happy+=10;return '+10 سعادة';}},
+ {w:13,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#66788a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6"/></svg>',name:'عاصفة رملية',good:false,txt:'عاصفة رملية أتلفت جزءاً من مخزون الطعام.',apply:function(s){s.food-=10;return '−10 طعام';}},
+ {w:10,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f5b921" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.5 4.5l1.5 1.5M18 18l1.5 1.5M19.5 4.5L18 6M6 18l-1.5 1.5"/></svg>',name:'موجة حر',good:false,txt:'حر شديد زاد استهلاك الماء وتبخّره.',apply:function(s){s.water-=10;return '−10 ماء';}},
+ {w:8,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/></svg>',name:'مرض عابر',good:false,txt:'انتشر مرض خفيف فانشغل السكان وانخفضت سعادتهم.',apply:function(s){s.happy-=12;return '−12 سعادة';}},
+ {w:7,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6d1a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="12" cy="13" r="5"/><path d="M12 8V5M8 6l2 3M16 6l-2 3M7 13H3M21 13h-4M8 17l-3 3M16 17l3 3"/></svg>',name:'أسراب جراد',good:false,txt:'هاجم الجراد المحاصيل القريبة من الواحة.',apply:function(s){s.food-=7;return '−7 طعام';}},
+ {w:18,icon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B37E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M5 19C5 10 12 4 20 4c0 8-5 15-14 15zM5 19c3-5 7-9 11-11"/></svg>',name:'يوم هادئ',good:true,txt:'يوم هادئ بلا أحداث — الواحة تستريح.',apply:function(s){return 'لا أثر';}}
+];
+var NAMES={water:'الماء',food:'الطعام',gold:'الذهب',pop:'السكان',happy:'السعادة'};
+var ICONS={water:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2e86de" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 3c3 4 6 7 6 10.5A6 6 0 0 1 6 13.5C6 10 9 7 12 3z"/></svg>',food:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d48806" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 22V8M12 8C12 5 10 3 7 3c0 3 2 5 5 5zM12 8c0-3 2-5 5-5 0 3-2 5-5 5zM12 15c0-3-2-5-5-5 0 3 2 5 5 5zM12 15c0-3 2-5 5-5 0 3-2 5-5 5z"/></svg>',gold:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c-.7-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.3 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.6-3.1-1.6"/></svg>',pop:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15c1.7.8 2.5 2.3 2.5 5"/></svg>',happy:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B37E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8M9 9.5h.01M15 9.5h.01"/></svg>'};
+var MAXV={water:100,food:100,gold:120,pop:50,happy:100};
+var GOAL_POP=25, LAST_DAY=15;
+var S, picked, logEntries;
+function resetGame(){
+  S={day:1,water:40,food:35,gold:30,pop:12,happy:60,score:0};
+  picked=[]; logEntries=[];
+  document.getElementById('overlay').className='overlay';
+  addLog('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B37E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M12 22V11M12 11C12 7 9 4 5 4c0 4 3 7 7 7zM12 11c0-4 3-7 7-7 0 4-3 7-7 7zM12 11c-1-3-4-5-8-4 1 3 4 5 8 4zM12 11c1-3 4-5 8-4-1 3-4 5-8 4z"/></svg>','بدأت حياة الواحة: 12 ساكناً يحلمون بمستوطنة مزدهرة. بالتوفيق أيها القائد!');
+  render();
+}
+function canAfford(a){for(var k in a.cost){if(S[k]<a.cost[k])return false;}return true;}
+function render(){
+  document.getElementById('dayNum').textContent=Math.min(S.day,LAST_DAY);
+  document.getElementById('scoreNum').textContent=S.score;
+  document.getElementById('actsLeft').textContent=2-picked.length;
+  var res=document.getElementById('res'); res.innerHTML='';
+  ['water','food','gold','pop','happy'].forEach(function(k){
+    var pct=Math.max(0,Math.min(100,Math.round(S[k]/MAXV[k]*100)));
+    var color=k==='water'?'#2e86de':k==='food'?'#d48806':k==='gold'?'#C9A227':k==='pop'?'#0B2447':'#00B37E';
+    var low=(k==='water'&&S.water<=10)||(k==='food'&&S.food<=10)||(k==='happy'&&S.happy<=20);
+    var card=document.createElement('div'); card.className='res-card';
+    card.innerHTML='<div class="top"><span>'+ICONS[k]+' '+NAMES[k]+'</span><span class="val'+(low?' low':'')+'">'+S[k]+'</span></div><div class="bar"><i style="width:'+pct+'%;background:'+color+'"></i></div>';
+    res.appendChild(card);
+  });
+  var act=document.getElementById('actions'); act.innerHTML='';
+  ACTIONS.forEach(function(a){
+    var b=document.createElement('button'); b.className='act'+(picked.indexOf(a.id)>=0?' picked':'');
+    var dis=!canAfford(a)||(picked.length>=2&&picked.indexOf(a.id)<0);
+    b.disabled=dis;
+    b.innerHTML='<div class="t">'+a.icon+' '+a.name+(picked.indexOf(a.id)>=0?' (مختار)':'')+'</div><div class="d">'+a.desc+'</div><div class="cost">'+a.costTxt+'</div><div class="gain">'+a.gainTxt+'</div>';
+    b.onclick=function(){pick(a.id);};
+    act.appendChild(b);
+  });
+  document.getElementById('endBtn').disabled=picked.length!==2;
+  var lg=document.getElementById('log'); lg.innerHTML='';
+  logEntries.slice().reverse().forEach(function(e){
+    var d=document.createElement('div'); d.className='entry'; d.innerHTML=e; lg.appendChild(d);
+  });
+}
+function addLog(icon,html){logEntries.push('<span class="dh">'+icon+' اليوم '+Math.min(S.day,LAST_DAY)+':</span> '+html);}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.className='toast show';setTimeout(function(){t.className='toast';},2200);}
+function pick(id){
+  var i=picked.indexOf(id);
+  if(i>=0){ // إلغاء الاختيار واسترداد الكلفة
+    var a0=ACTIONS.filter(function(x){return x.id===id;})[0];
+    for(var k in a0.cost)S[k]+=a0.cost[k];
+    if(a0._exploreGain){for(var g in a0._exploreGain)S[g]-=a0._exploreGain[g];a0._exploreGain=null;}
+    picked.splice(i,1); render(); return;
+  }
+  if(picked.length>=2){toast('اخترت إجراءين بالفعل — أنهِ اليوم أو ألغِ اختياراً');return;}
+  var a=ACTIONS.filter(function(x){return x.id===id;})[0];
+  if(!canAfford(a)){toast('لا تملك كلفة هذا الإجراء');return;}
+  for(var k2 in a.cost)S[k2]-=a.cost[k2];
+  var parts=[];
+  if(a.special){
+    var roll=Math.random();
+    var gain;
+    if(roll<0.4)gain={gold:16}; else if(roll<0.7)gain={water:14}; else if(roll<0.9)gain={food:12}; else gain={};
+    a._exploreGain=gain;
+    for(var g2 in gain){S[g2]+=gain[g2];parts.push('+'+gain[g2]+' '+NAMES[g2]);}
+    addLog(a.icon,'<b>استكشاف:</b> '+(parts.length?('عاد المستكشفون بغنيمة: '+parts.join('، ')):'عاد المستكشفون خاليي الوفاض هذه المرة.'));
+  } else {
+    for(var g3 in a.gain){S[g3]+=a.gain[g3];parts.push('+'+a.gain[g3]+' '+NAMES[g3]);}
+    addLog(a.icon,'<b>'+a.name+':</b> '+parts.join('، '));
+  }
+  clamp(); picked.push(id); S.score+=10; render();
+}
+function clamp(){S.happy=Math.max(0,Math.min(100,S.happy));S.water=Math.max(0,S.water);S.food=Math.max(0,S.food);S.gold=Math.max(0,S.gold);S.pop=Math.max(0,S.pop);}
+function pickEvent(){
+  var total=0,i; for(i=0;i<EVENTS.length;i++)total+=EVENTS[i].w;
+  var r=Math.random()*total;
+  for(i=0;i<EVENTS.length;i++){r-=EVENTS[i].w; if(r<=0)return EVENTS[i];}
+  return EVENTS[EVENTS.length-1];
+}
+function endDay(){
+  // الاستهلاك اليومي
+  var wUse=Math.round(S.pop*0.6), fUse=Math.round(S.pop*0.5);
+  S.water-=wUse; S.food-=fUse;
+  var consTxt='استهلك السكان '+wUse+' ماء و '+fUse+' طعام.';
+  // حدث عشوائي
+  var ev=pickEvent(); var evEffect=ev.apply(S); clamp();
+  addLog(ev.icon,'<span class="ev"><b>حدث — '+ev.name+':</b></span> '+ev.txt+' <span class="'+(ev.good?'good':'bad')+'">('+evEffect+')</span>');
+  addLog('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#66788a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><path d="M20 13.5A8 8 0 1 1 10.5 4 6.5 6.5 0 0 0 20 13.5z"/></svg>',consTxt);
+  // آثار السعادة والوفرة
+  if(S.happy>=70&&S.food>15&&S.water>15){S.pop+=2;S.score+=25;addLog('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15c1.7.8 2.5 2.3 2.5 5"/></svg>','<span class="good">ازدهار: انضمت عائلتان جديدتان (+2 سكان) بفضل الوفرة والسعادة.</span>');}
+  if(S.happy<=25){var leave=Math.min(S.pop,3);S.pop-=leave;addLog('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2447" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5a3.5 3.5 0 0 1 0 6.6M18.5 15c1.7.8 2.5 2.3 2.5 5"/></svg>','<span class="bad">هجرة: غادر '+leave+' من السكان بسبب تدني السعادة.</span>');}
+  if(S.water>0&&S.food>0)S.happy=Math.min(100,S.happy+2);
+  S.score+=S.pop; // نقاط بقاء يومية بقدر السكان
+  clamp();
+  // فحص الخسارة
+  if(S.water<=0)return gameOver(false,'نفد الماء تماماً فذبلت الواحة وتفرّق أهلها بحثاً عن الحياة.');
+  if(S.food<=0)return gameOver(false,'نفد الطعام فحلّت المجاعة وانهارت المستوطنة.');
+  if(S.pop<=0)return gameOver(false,'هاجر السكان جميعاً وبقيت الواحة خاوية على خيامها.');
+  if(S.day>=LAST_DAY){
+    if(S.pop>=GOAL_POP)return gameOver(true,'');
+    return gameOver(false,'انتهت الأيام الخمسة عشر لكن عدد السكان '+S.pop+' فقط، دون الهدف المطلوب ('+GOAL_POP+'). الواحة صمدت... لكنها لم تزدهر بما يكفي.');
+  }
+  S.day++; picked=[];
+  ACTIONS.forEach(function(a){a._exploreGain=null;});
+  render();
+}
+function grade(score,win){
+  if(!win)return 'حاول مجدداً — راقب الماء والطعام أولاً';
+  if(score>=600)return 'قائد أسطوري';
+  if(score>=450)return 'قائد متمكّن';
+  if(score>=320)return 'قائد واعد';
+  return 'نجاة بصعوبة — جرّب رفع السكان أكثر';
+}
+function gameOver(win,reason){
+  clamp(); render();
+  var bonus=win?150+Math.round(S.happy)+S.pop*5:0;
+  var finalScore=S.score+bonus;
+  document.getElementById('ovIcon').innerHTML=win?'<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0V4zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8 21h8M10 17h4l.5 4h-5z"/></svg>':'<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h13a3 3 0 1 1-3 3M4 16h6M17 4l4 16M14 10l7 4M21 10l-7 4"/></svg>';
+  document.getElementById('ovTitle').textContent=win?'ازدهرت الواحة! فزت':'انهارت الواحة';
+  document.getElementById('ovText').textContent=win?
+    ('صمدت واحتك '+LAST_DAY+' يوماً كاملة وبلغ سكانها '+S.pop+' ساكناً بسعادة '+S.happy+'٪. مكافأة الفوز: +'+bonus+' نقطة.'):
+    reason+' وصلت إلى اليوم '+S.day+' بسكان '+S.pop+'.';
+  document.getElementById('ovScore').textContent='النقاط النهائية: '+finalScore;
+  document.getElementById('ovGrade').textContent=grade(finalScore,win);
+  document.getElementById('overlay').className='overlay show';
+}
+document.getElementById('endBtn').onclick=endDay;
+resetGame();
+</script>
+</body>
+</html>

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متجر النخبة لقطع غيار السيارات — قطع أصلية ومضمونة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0B2447;--navy2:#13315C;--green:#00B37E;--green-d:#00956a;--gold:#C9A227;--bg:#F2F5F9;--card:#fff;--text:#1B2A41;--muted:#5B6B82;--border:#DCE3EC;--danger:#D64545;--radius:14px}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+header.site{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;position:sticky;top:0;z-index:40;box-shadow:0 4px 18px rgba(11,36,71,.25)}
+.header-in{max-width:1240px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:46px;height:46px;border-radius:12px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.logo h1{font-size:21px;line-height:1.2}
+.logo small{display:block;font-size:12px;color:#BFD3F2;font-weight:400}
+.header-search{flex:1;min-width:220px}
+.header-search input{width:100%;padding:11px 16px;border:none;border-radius:999px;font-family:inherit;font-size:15px;outline:none}
+.cart-btn{margin-inline-start:auto;background:var(--green);color:#fff;border:none;border-radius:999px;padding:11px 20px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.2s}
+.cart-btn:hover{background:var(--green-d)}
+.cart-count{background:#fff;color:var(--navy);min-width:26px;height:26px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:0 6px}
+.hero{max-width:1240px;margin:26px auto 0;padding:0 20px}
+.hero-in{background:linear-gradient(120deg,rgba(11,36,71,.93) 45%,rgba(19,49,92,.78)),url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1400&q=80") center/cover;border-radius:20px;color:#fff;padding:38px 34px;position:relative;overflow:hidden}
+.hero-in h2{font-size:27px;margin-bottom:8px}
+.hero-in h2 span{color:var(--gold)}
+.hero-in p{color:#C9D8F0;max-width:640px;font-size:15.5px}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.hero-badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:5px 13px;border-radius:999px;font-size:13px}
+.layout{max-width:1240px;margin:22px auto;padding:0 20px 40px;display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+.filters{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;position:sticky;top:96px}
+.filters h3{font-size:16px;color:var(--navy);margin-bottom:12px;border-bottom:2px solid var(--gold);padding-bottom:8px}
+.filters label{display:block;font-size:13.5px;font-weight:700;color:var(--muted);margin:14px 0 6px}
+.filters select{width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;background:#fff;color:var(--text)}
+.filters .reset{width:100%;margin-top:18px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:9px;padding:9px;font-family:inherit;font-weight:700;cursor:pointer}
+.filters .reset:hover{background:var(--navy);color:#fff}
+.results-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.results-meta strong{color:var(--navy);font-size:17px}
+.results-meta span{color:var(--muted);font-size:13.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(11,36,71,.13)}
+.card-art{height:170px;position:relative;overflow:hidden;background:#D7E3F2}
+.card-art img{width:100%;height:100%;object-fit:cover;display:block}
+.card-art .cat-tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--navy);color:#fff;font-size:11.5px;padding:3px 10px;border-radius:999px}
+.stock{position:absolute;top:10px;inset-inline-end:10px;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px}
+.stock.ok{background:#DFF7EE;color:#00724f}
+.stock.low{background:#FFF3D6;color:#8a6100}
+.stock.out{background:#FDE3E3;color:#a11f1f}
+.card-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h4{font-size:16px;color:var(--navy);line-height:1.45}
+.card-body .fit{font-size:13px;color:var(--muted)}
+.card-body .fit b{color:var(--text)}
+.price-row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px}
+.price{font-size:19px;font-weight:800;color:var(--navy)}
+.price small{font-size:12px;color:var(--muted);font-weight:400}
+.add-btn{background:var(--green);color:#fff;border:none;border-radius:9px;padding:9px 14px;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.add-btn:hover:not(:disabled){background:var(--green-d)}
+.add-btn:disabled{background:#B9C4D2;cursor:not-allowed}
+.empty-msg{background:#fff;border:1.5px dashed var(--border);border-radius:var(--radius);padding:44px;text-align:center;color:var(--muted);grid-column:1/-1;font-size:16px}
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(8,20,40,.55);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.overlay.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;inset-inline-end:0;width:min(430px,94vw);height:100%;background:#fff;z-index:70;transform:translateX(-110%);transition:.3s;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.2)}
+[dir="rtl"] .drawer{transform:translateX(-110%)}
+.drawer.open{transform:translateX(0)!important}
+.drawer-head{background:var(--navy);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{font-size:18px}
+.close-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:34px;height:34px;border-radius:9px;font-size:18px;cursor:pointer}
+.drawer-items{flex:1;overflow-y:auto;padding:14px 18px}
+.cart-item{display:flex;gap:12px;border:1px solid var(--border);border-radius:11px;padding:11px 12px;margin-bottom:10px;align-items:center}
+.cart-item .ic{width:56px;height:48px;border-radius:9px;overflow:hidden;flex-shrink:0}
+.cart-item .ic img{width:100%;height:100%;object-fit:cover}
+.cart-item .info{flex:1;min-width:0}
+.cart-item .info b{display:block;font-size:14px;color:var(--navy)}
+.cart-item .info span{font-size:12.5px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border:1px solid var(--border);background:#fff;border-radius:7px;cursor:pointer;font-size:15px;font-weight:700;color:var(--navy)}
+.qty b{min-width:20px;text-align:center}
+.remove-btn{background:none;border:none;color:var(--danger);cursor:pointer;font-size:17px}
+.drawer-foot{border-top:1px solid var(--border);padding:16px 20px;background:#FAFBFD}
+.totals div{display:flex;justify-content:space-between;font-size:14.5px;padding:3px 0;color:var(--muted)}
+.totals .grand{font-size:18px;font-weight:800;color:var(--navy);border-top:1px dashed var(--border);margin-top:8px;padding-top:10px}
+.free-ship{font-size:12.5px;color:var(--green-d);font-weight:700}
+.checkout-btn{width:100%;margin-top:12px;background:var(--green);color:#fff;border:none;border-radius:11px;padding:13px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer}
+.checkout-btn:hover:not(:disabled){background:var(--green-d)}
+.checkout-btn:disabled{background:#B9C4D2;cursor:not-allowed}
+.cart-empty{text-align:center;color:var(--muted);padding:50px 10px;font-size:15px}
+.cart-empty .big{font-size:46px;display:block;margin-bottom:10px}
+.order-box{display:none;background:#EAFBF4;border:1.5px solid var(--green);border-radius:var(--radius);padding:20px 24px;margin:0 auto 22px;max-width:1240px;width:calc(100% - 40px)}
+.order-box.show{display:block}
+.order-box h3{color:#00694c;margin-bottom:8px}
+.order-box table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.order-box th,.order-box td{border-bottom:1px solid #BFE9D8;padding:6px 8px;text-align:right}
+.ref{font-weight:800;color:var(--navy)}
+footer.site{background:var(--navy);color:#C9D8F0;margin-top:10px}
+.footer-in{max-width:1240px;margin:0 auto;padding:26px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px}
+footer.site b{color:#fff}
+.toast{position:fixed;bottom:22px;inset-inline-start:50%;transform:translate(50%,80px);background:var(--navy);color:#fff;padding:12px 22px;border-radius:999px;font-size:14.5px;font-weight:700;z-index:90;transition:.3s;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.toast.show{transform:translate(50%,0)}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.filters{position:static}.hero-in{padding:22px}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="header-in">
+    <div class="logo">
+      <div class="logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></div>
+      <h1>متجر النخبة لقطع غيار السيارات<small>قطع أصلية ومضمونة لجميع السيارات</small></h1>
+    </div>
+    <div class="header-search">
+      <input type="search" id="searchInput" placeholder="ابحث عن قطعة… مثال: فلتر زيت، بطارية، تيل فرامل" aria-label="بحث">
+    </div>
+    <button class="cart-btn" id="openCartBtn" aria-label="فتح سلة الشراء">سلة الشراء <span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <h2>كل ما تحتاجه سيارتك، <span>في مكان واحد</span></h2>
+    <p>قطع غيار مختارة بعناية من علامات موثوقة، بأسعار واضحة. تصفّح الكتالوج، صفِّ حسب فئة القطعة وماركة سيارتك، وتحقّق من التوافق حسب الموديل قبل إتمام طلبك في دقائق.</p>
+    <div class="hero-badges"><span>ضمان استبدال للقطع المشمولة بالضمان</span><span>تحقق من التوافق حسب موديل سيارتك</span><span>دفع عند الاستلام أو إلكترونياً</span></div>
+  </div>
+</section>
+
+<div class="order-box" id="orderBox"></div>
+
+<main class="layout">
+  <aside class="filters">
+    <h3>تصفية النتائج</h3>
+    <label for="catFilter">الفئة</label>
+    <select id="catFilter"><option value="">كل الفئات</option></select>
+    <label for="brandFilter">ماركة السيارة المتوافقة</label>
+    <select id="brandFilter"><option value="">كل الماركات</option></select>
+    <label for="sortSelect">الترتيب</label>
+    <select id="sortSelect">
+      <option value="default">الافتراضي</option>
+      <option value="price-asc">السعر: من الأقل إلى الأعلى</option>
+      <option value="price-desc">السعر: من الأعلى إلى الأقل</option>
+      <option value="name">الاسم أبجدياً</option>
+    </select>
+    <button class="reset" id="resetFilters">إعادة تعيين الفلاتر</button>
+  </aside>
+
+  <section>
+    <div class="results-meta"><strong id="resultsTitle">كتالوج القطع</strong><span id="resultsCount"></span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+
+<section style="max-width:1240px;margin:6px auto 0;padding:0 20px">
+  <h2 style="color:var(--navy);font-size:24px;margin-bottom:6px">تسوّق حسب الفئة</h2>
+  <p style="color:var(--muted);margin-bottom:16px">صور حقيقية من الورش والمحركات وقطع الغيار — اختر فئة لتصفية الكتالوج مباشرة.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px" id="catShowcase"></div>
+</section>
+<section style="max-width:1240px;margin:26px auto 0;padding:0 20px">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px"><h3 style="color:var(--navy);margin-bottom:6px">ضمان الاستبدال</h3><p style="color:var(--muted);font-size:14.5px">القطع المشمولة بالضمان قابلة للاستبدال عند ظهور عطل مصنعي، وفق شروط الضمان المرفقة مع كل قطعة عند الشراء.</p></div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px"><h3 style="color:var(--navy);margin-bottom:6px">التوافق حسب الموديل</h3><p style="color:var(--muted);font-size:14.5px">كل قطعة في الكتالوج مبيّن توافقها مع ماركة السيارة. عند الشك، راسلنا برقم الشاسيه أو سنة الموديل قبل الطلب وسنؤكد لك التوافق.</p></div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px"><h3 style="color:var(--navy);margin-bottom:6px">من نحن</h3><p style="color:var(--muted);font-size:14.5px">متجر النخبة لقطع غيار السيارات يوفّر قطع المحركات والفرامل والكهرباء والإطارات والفلاتر والإضاءة، مع خدمة مساعدة في اختيار القطعة الصحيحة لسيارتك.</p></div>
+    <div style="background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px" id="contact"><h3 style="color:var(--navy);margin-bottom:6px">تواصل معنا</h3><p style="color:var(--muted);font-size:14.5px">طلبات: <a href="mailto:orders@eliteautoparts.store" style="color:var(--green-d);font-weight:700">orders@eliteautoparts.store</a><br>استفسارات التوافق: <a href="mailto:info@eliteautoparts.store" style="color:var(--green-d);font-weight:700">info@eliteautoparts.store</a></p></div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="footer-in">
+    <div><b>متجر النخبة لقطع غيار السيارات</b><br>أيام العمل: السبت – الخميس<br>تواصل: info@eliteautoparts.store</div>
+    <div>© متجر النخبة لقطع غيار السيارات — جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="سلة الشراء">
+  <div class="drawer-head"><h3>سلة الشراء</h3><button class="close-btn" id="closeCartBtn" aria-label="إغلاق">×</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="totals">
+      <div><span>المجموع الفرعي</span><span id="subTotal">٠ $</span></div>
+      <div><span>رسوم التوصيل</span><span id="shipCost">—</span></div>
+      <div class="free-ship" id="freeShipNote"></div>
+      <div class="grand"><span>الإجمالي</span><span id="grandTotal">٠ $</span></div>
+    </div>
+    <button class="checkout-btn" id="checkoutBtn">إتمام الطلب</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var PRODUCTS = [
+  {id:1,  name:"فلتر زيت محرك أصلي", cat:"فلاتر",    brand:"هيونداي", price:9,  stock:34},
+  {id:2,  name:"فلتر هواء محرك", cat:"فلاتر",    brand:"تويوتا",  price:12, stock:27},
+  {id:3,  name:"فلتر مكيف (كابينة)", cat:"فلاتر",    brand:"كيا",     price:8,  stock:5},
+  {id:4,  name:"شمعات احتراق (بواجي) — طقم ٤", cat:"إشعال",   brand:"نيسان",   price:22, stock:18},
+  {id:5,  name:"بطارية ٧٠ أمبير جافة", cat:"كهرباء",   brand:"هيونداي", price:68, stock:11},
+  {id:6,  name:"دينمو شحن ١٢ فولت", cat:"كهرباء",   brand:"تويوتا",  price:145,stock:4},
+  {id:7,  name:"تيل فرامل أمامي — طقم", cat:"فرامل",    brand:"كيا",     price:31, stock:22},
+  {id:8,  name:"أقراص فرامل خلفية — زوج", cat:"فرامل",    brand:"هيونداي", price:54, stock:0},
+  {id:9,  name:"مساعد (ممتص صدمات) أمامي", cat:"تعليق",    brand:"تويوتا",  price:47, stock:13},
+  {id:10, name:"إطار صيفي 205/55 R16", cat:"إطارات",   brand:"نيسان",   price:59, stock:16},
+  {id:11, name:"زيت محرك تخليقي 5W-30 — ٤ لتر",cat:"زيوت",   brand:"كيا",     price:28, stock:40},
+  {id:12, name:"زيت ناقل حركة أوتوماتيك — ١ لتر",cat:"زيوت",  brand:"هيونداي", price:11, stock:25},
+  {id:13, name:"مصباح أمامي LED — قطعة", cat:"إضاءة",    brand:"تويوتا",  price:39, stock:9},
+  {id:14, name:"مسّاحات زجاج أمامي — زوج", cat:"إكسسوارات",brand:"نيسان",  price:7,  stock:3},
+  {id:15, name:"حساس أكسجين (لامدا)", cat:"إشعال",    brand:"كيا",     price:26, stock:7}
+];
+var CATIMG = {
+"فلاتر":"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=80",
+"إشعال":"https://images.pexels.com/photos/12658309/pexels-photo-12658309.jpeg?auto=compress&cs=tinysrgb&w=900",
+"كهرباء":"https://images.pexels.com/photos/6473244/pexels-photo-6473244.jpeg?auto=compress&cs=tinysrgb&w=900",
+"فرامل":"https://images.pexels.com/photos/4022543/pexels-photo-4022543.jpeg?auto=compress&cs=tinysrgb&w=900",
+"تعليق":"https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=900&q=80",
+"إطارات":"https://images.pexels.com/photos/18383583/pexels-photo-18383583.jpeg?auto=compress&cs=tinysrgb&w=900",
+"زيوت":"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=80",
+"إضاءة":"https://images.pexels.com/photos/17245125/pexels-photo-17245125.jpeg?auto=compress&cs=tinysrgb&w=900",
+"إكسسوارات":"https://images.pexels.com/photos/16352272/pexels-photo-16352272.jpeg?auto=compress&cs=tinysrgb&w=900"
+};
+var FREE_SHIP_LIMIT = 100, SHIP_FEE = 6;
+var cart = {}; // id -> qty
+
+function fmt(n){ return n.toLocaleString("ar-EG") + " $"; }
+function stockInfo(p){
+  if(p.stock===0) return {cls:"out", txt:"غير متوفر"};
+  if(p.stock<=5)  return {cls:"low", txt:"كمية محدودة ("+p.stock+")"};
+  return {cls:"ok", txt:"متوفر"};
+}
+function $(id){ return document.getElementById(id); }
+
+function buildFilterOptions(){
+  var cats=[], brands=[];
+  PRODUCTS.forEach(function(p){
+    if(cats.indexOf(p.cat)<0) cats.push(p.cat);
+    if(brands.indexOf(p.brand)<0) brands.push(p.brand);
+  });
+  cats.forEach(function(c){ var o=document.createElement("option"); o.value=c; o.textContent=c; $("catFilter").appendChild(o); });
+  brands.forEach(function(b){ var o=document.createElement("option"); o.value=b; o.textContent=b; $("brandFilter").appendChild(o); });
+}
+
+function getFiltered(){
+  var q = $("searchInput").value.trim();
+  var cat = $("catFilter").value, brand = $("brandFilter").value, sort = $("sortSelect").value;
+  var list = PRODUCTS.filter(function(p){
+    return (!cat || p.cat===cat) && (!brand || p.brand===brand) && (!q || p.name.indexOf(q)>=0 || p.cat.indexOf(q)>=0 || p.brand.indexOf(q)>=0);
+  });
+  if(sort==="price-asc")  list = list.slice().sort(function(a,b){return a.price-b.price;});
+  if(sort==="price-desc") list = list.slice().sort(function(a,b){return b.price-a.price;});
+  if(sort==="name")       list = list.slice().sort(function(a,b){return a.name.localeCompare(b.name,"ar");});
+  return list;
+}
+
+function renderGrid(){
+  var list = getFiltered(), grid = $("grid");
+  grid.innerHTML = "";
+  $("resultsCount").textContent = "عرض " + list.length + " من " + PRODUCTS.length + " قطعة";
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-msg">لا توجد قطع مطابقة لبحثك. جرّب تعديل الفلاتر أو كلمة البحث.</div>';
+    return;
+  }
+  list.forEach(function(p){
+    var s = stockInfo(p);
+    var card = document.createElement("article");
+    card.className = "card";
+    card.innerHTML =
+       '<div class="card-art"><img src="'+CATIMG[p.cat]+'" alt="'+p.cat+'" loading="lazy"><span class="cat-tag">'+p.cat+'</span><span class="stock '+s.cls+'">'+s.txt+'</span></div>'+
+      '<div class="card-body"><h4>'+p.name+'</h4>'+
+      '<div class="fit">متوافق مع: <b>'+p.brand+'</b> · فئة: '+p.cat+'</div>'+
+      '<div class="price-row"><div class="price">'+fmt(p.price)+' <small>/ للقطعة</small></div>'+
+      '<button class="add-btn" '+(p.stock===0?"disabled":"")+' data-add="'+p.id+'">'+(p.stock===0?"نفدت الكمية":"أضف للسلة")+'</button></div></div>';
+    grid.appendChild(card);
+  });
+  Array.prototype.forEach.call(grid.querySelectorAll("[data-add]"), function(btn){
+    btn.addEventListener("click", function(){ addToCart(parseInt(btn.getAttribute("data-add"),10)); });
+  });
+}
+
+function cartCountTotal(){
+  var n=0; for(var id in cart) n+=cart[id]; return n;
+}
+function cartSubtotal(){
+  var sum=0; for(var id in cart){ var p=PRODUCTS.filter(function(x){return x.id==id;})[0]; if(p) sum+=p.price*cart[id]; } return sum;
+}
+
+function renderCart(){
+  $("cartCount").textContent = cartCountTotal();
+  var box = $("drawerItems"); box.innerHTML = "";
+  var ids = Object.keys(cart);
+  if(!ids.length){
+    box.innerHTML = '<div class="cart-empty"><span class="big">—</span>سلتك فارغة حالياً.<br>تصفّح الكتالوج وأضف ما تحتاجه سيارتك.</div>';
+  }
+  ids.forEach(function(id){
+    var p = PRODUCTS.filter(function(x){return x.id==id;})[0]; if(!p) return;
+    var row = document.createElement("div"); row.className="cart-item";
+    row.innerHTML = '<div class="ic"><img src="'+CATIMG[p.cat]+'" alt=""></div><div class="info"><b>'+p.name+'</b><span>'+p.brand+' · '+fmt(p.price)+' للقطعة</span></div>'+
+      '<div class="qty"><button data-dec="'+id+'" aria-label="إنقاص">−</button><b>'+cart[id]+'</b><button data-inc="'+id+'" aria-label="زيادة">+</button></div>'+
+      '<button class="remove-btn" data-del="'+id+'" aria-label="حذف">×</button>';
+    box.appendChild(row);
+  });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-inc]"), function(b){ b.addEventListener("click", function(){ changeQty(+b.getAttribute("data-inc"),1); }); });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-dec]"), function(b){ b.addEventListener("click", function(){ changeQty(+b.getAttribute("data-dec"),-1); }); });
+  Array.prototype.forEach.call(box.querySelectorAll("[data-del]"), function(b){ b.addEventListener("click", function(){ delete cart[b.getAttribute("data-del")]; renderCart(); }); });
+
+  var sub = cartSubtotal();
+  var ship = sub===0 ? 0 : (sub>=FREE_SHIP_LIMIT ? 0 : SHIP_FEE);
+  $("subTotal").textContent = fmt(sub);
+  $("shipCost").textContent = sub===0 ? "—" : (ship===0 ? "مجاني" : fmt(ship));
+  $("freeShipNote").textContent = (sub>0 && sub<FREE_SHIP_LIMIT) ? ("أضف بقيمة " + fmt(FREE_SHIP_LIMIT-sub) + " لتحصل على توصيل مجاني") : (sub>=FREE_SHIP_LIMIT ? "مبروك! حصلت على توصيل مجاني" : "");
+  $("grandTotal").textContent = fmt(sub+ship);
+  $("checkoutBtn").disabled = !ids.length;
+}
+
+function addToCart(id){
+  var p = PRODUCTS.filter(function(x){return x.id===id;})[0];
+  var cur = cart[id]||0;
+  if(cur >= p.stock){ showToast("وصلت إلى الحد المتوفر من هذه القطعة"); return; }
+  cart[id] = cur+1;
+  renderCart();
+  showToast("أُضيف «" + p.name + "» إلى السلة");
+}
+function changeQty(id, delta){
+  var p = PRODUCTS.filter(function(x){return x.id===id;})[0];
+  var next = (cart[id]||0) + delta;
+  if(next<=0){ delete cart[id]; }
+  else if(next > p.stock){ showToast("المتوفر من هذه القطعة " + p.stock + " فقط"); return; }
+  else cart[id]=next;
+  renderCart();
+}
+var toastTimer=null;
+function showToast(msg){
+  var t=$("toast"); t.textContent=msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); },2200);
+}
+function openCart(){ $("drawer").classList.add("open"); $("overlay").classList.add("open"); }
+function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); }
+
+function checkout(){
+  var ids = Object.keys(cart); if(!ids.length) return;
+  var sub = cartSubtotal(); var ship = sub>=FREE_SHIP_LIMIT?0:SHIP_FEE;
+  var ref = "NH-" + new Date().getFullYear() + "-" + Math.floor(1000 + Math.random()*9000);
+  var rows = ids.map(function(id){
+    var p = PRODUCTS.filter(function(x){return x.id==id;})[0];
+    return "<tr><td>"+p.name+" ("+p.brand+")</td><td>"+cart[id]+"</td><td>"+fmt(p.price*cart[id])+"</td></tr>";
+  }).join("");
+  $("orderBox").innerHTML =
+    "<h3>تم استلام طلبك بنجاح</h3>"+
+    "<p>رقم الطلب المرجعي: <span class='ref'>"+ref+"</span> — احتفظ بهذا الرقم لمتابعة طلبك، وسيتواصل معك فريق المتجر لتأكيد التوفر وموعد التسليم.</p>"+
+    "<table><tr><th>القطعة</th><th>الكمية</th><th>المبلغ</th></tr>"+rows+
+    "<tr><td colspan='2'>رسوم التوصيل</td><td>"+(ship===0?"مجاني":fmt(ship))+"</td></tr>"+
+    "<tr><td colspan='2'><b>الإجمالي المستحق عند الاستلام</b></td><td><b>"+fmt(sub+ship)+"</b></td></tr></table>";
+  $("orderBox").classList.add("show");
+  cart = {};
+  renderCart(); closeCart();
+  $("orderBox").scrollIntoView({behavior:"smooth", block:"center"});
+}
+
+["searchInput","catFilter","brandFilter","sortSelect"].forEach(function(id){
+  $(id).addEventListener("input", renderGrid);
+  $(id).addEventListener("change", renderGrid);
+});
+$("resetFilters").addEventListener("click", function(){
+  $("searchInput").value=""; $("catFilter").value=""; $("brandFilter").value=""; $("sortSelect").value="default"; renderGrid();
+});
+$("openCartBtn").addEventListener("click", openCart);
+$("closeCartBtn").addEventListener("click", closeCart);
+$("overlay").addEventListener("click", closeCart);
+$("checkoutBtn").addEventListener("click", checkout);
+document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeCart(); });
+
+var SHOWCASE = [
+["محركات","https://images.pexels.com/photos/12658309/pexels-photo-12658309.jpeg?auto=compress&cs=tinysrgb&w=900","إشعال"],
+["فرامل","https://images.pexels.com/photos/4022543/pexels-photo-4022543.jpeg?auto=compress&cs=tinysrgb&w=900","فرامل"],
+["بطاريات وكهرباء","https://images.pexels.com/photos/4374843/pexels-photo-4374843.jpeg?auto=compress&cs=tinysrgb&w=900","كهرباء"],
+["إطارات","https://images.pexels.com/photos/18383583/pexels-photo-18383583.jpeg?auto=compress&cs=tinysrgb&w=900","إطارات"],
+["فلاتر وزيوت","https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=80","فلاتر"],
+["إضاءة","https://images.pexels.com/photos/16352272/pexels-photo-16352272.jpeg?auto=compress&cs=tinysrgb&w=900","إضاءة"]
+];
+SHOWCASE.forEach(function(c){
+  var d=document.createElement("button");
+  d.style.cssText="border:1px solid var(--border);background:#fff;border-radius:14px;overflow:hidden;cursor:pointer;font-family:inherit;text-align:right;padding:0";
+  d.innerHTML='<img src="'+c[1]+'" alt="'+c[0]+'" loading="lazy" style="width:100%;height:130px;object-fit:cover;display:block"><span style="display:block;padding:10px 14px;font-weight:800;color:var(--navy)">'+c[0]+'</span>';
+  d.addEventListener("click",function(){ $("catFilter").value=c[2]; renderGrid(); document.getElementById("grid").scrollIntoView({behavior:"smooth"}); });
+  document.getElementById("catShowcase").appendChild(d);
+});
+buildFilterOptions();
+renderGrid();
+renderCart();
+</script>
+</body>
+</html>
