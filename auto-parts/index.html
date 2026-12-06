@@ -20,7 +20,7 @@ header.site{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#f
 .cart-btn:hover{background:var(--green-d)}
 .cart-count{background:#fff;color:var(--navy);min-width:26px;height:26px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;padding:0 6px}
 .hero{max-width:1240px;margin:26px auto 0;padding:0 20px}
-.hero-in{background:linear-gradient(120deg,rgba(11,36,71,.93) 45%,rgba(19,49,92,.78)),url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1400&q=80") center/cover;border-radius:20px;color:#fff;padding:38px 34px;position:relative;overflow:hidden}
+.hero-in{background:linear-gradient(120deg,rgba(11,36,71,.93) 45%,rgba(19,49,92,.78)),url("https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts8") center/cover;border-radius:20px;color:#fff;padding:38px 34px;position:relative;overflow:hidden}
 .hero-in h2{font-size:27px;margin-bottom:8px}
 .hero-in h2 span{color:var(--gold)}
 .hero-in p{color:#C9D8F0;max-width:640px;font-size:15.5px}
@@ -205,15 +205,15 @@ var PRODUCTS = [
   {id:15, name:"حساس أكسجين (لامدا)", cat:"إشعال",    brand:"كيا",     price:26, stock:7}
 ];
 var CATIMG = {
-"فلاتر":"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=80",
-"إشعال":"https://images.pexels.com/photos/12658309/pexels-photo-12658309.jpeg?auto=compress&cs=tinysrgb&w=900",
-"كهرباء":"https://images.pexels.com/photos/6473244/pexels-photo-6473244.jpeg?auto=compress&cs=tinysrgb&w=900",
-"فرامل":"https://images.pexels.com/photos/4022543/pexels-photo-4022543.jpeg?auto=compress&cs=tinysrgb&w=900",
-"تعليق":"https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=900&q=80",
-"إطارات":"https://images.pexels.com/photos/18383583/pexels-photo-18383583.jpeg?auto=compress&cs=tinysrgb&w=900",
-"زيوت":"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=900&q=80",
-"إضاءة":"https://images.pexels.com/photos/17245125/pexels-photo-17245125.jpeg?auto=compress&cs=tinysrgb&w=900",
-"إكسسوارات":"https://images.pexels.com/photos/16352272/pexels-photo-16352272.jpeg?auto=compress&cs=tinysrgb&w=900"
+"فلاتر":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts9",
+"إشعال":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts1",
+"كهرباء":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts7",
+"فرامل":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts5",
+"تعليق":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts10",
+"إطارات":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts4",
+"زيوت":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts8",
+"إضاءة":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts3",
+"إكسسوارات":"https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts2"
 };
 var FREE_SHIP_LIMIT = 100, SHIP_FEE = 6;
 var cart = {}; // id -> qty
@@ -366,12 +366,12 @@ $("checkoutBtn").addEventListener("click", checkout);
 document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeCart(); });
 
 var SHOWCASE = [
-["محركات","https://images.pexels.com/photos/12658309/pexels-photo-12658309.jpeg?auto=compress&cs=tinysrgb&w=900","إشعال"],
-["فرامل","https://images.pexels.com/photos/4022543/pexels-photo-4022543.jpeg?auto=compress&cs=tinysrgb&w=900","فرامل"],
-["بطاريات وكهرباء","https://images.pexels.com/photos/4374843/pexels-photo-4374843.jpeg?auto=compress&cs=tinysrgb&w=900","كهرباء"],
-["إطارات","https://images.pexels.com/photos/18383583/pexels-photo-18383583.jpeg?auto=compress&cs=tinysrgb&w=900","إطارات"],
-["فلاتر وزيوت","https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=900&q=80","فلاتر"],
-["إضاءة","https://images.pexels.com/photos/16352272/pexels-photo-16352272.jpeg?auto=compress&cs=tinysrgb&w=900","إضاءة"]
+["محركات","https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts1","إشعال"],
+["فرامل","https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts5","فرامل"],
+["بطاريات وكهرباء","https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts6","كهرباء"],
+["إطارات","https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts4","إطارات"],
+["فلاتر وزيوت","https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts9","فلاتر"],
+["إضاءة","https://aa-leads-api.aa-3ntabi.workers.dev/img/worksautoparts2","إضاءة"]
 ];
 SHOWCASE.forEach(function(c){
   var d=document.createElement("button");
